@@ -343,7 +343,7 @@ for you.
 > **`clone` is advanced. Avoid it.** It is easy to get wrong, and one of the everyday ops
 > can nearly always do the same work more safely.
 
-GWO after v7.11.4 has no `eval` op. A change with `op: "eval"` is skipped. If its file
+From v7.12.0, GWO has no `eval` op. A change with `op: "eval"` is skipped. If its file
 is in play, the Console shows `Invalid operation in mod`.
 
 ---

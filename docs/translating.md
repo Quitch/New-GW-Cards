@@ -42,8 +42,8 @@ and change `"de", "fr"` to your own languages, as the next section describes:
     if (window.ModTranslations) {
       window.ModTranslations.register("<your identifier>", {
         // The names of your files in the translations folder, without
-        // ".json".  From the Mod Translations version after 1.1.0, a file
-        // that is not in this list is not read.
+        // ".json".  From Mod Translations 1.2.0, a file that is not in
+        // this list is not read.
         languages: ["de", "fr"],
       });
     }
@@ -73,9 +73,9 @@ you do not ship them. For a player who uses `de-AT`, it looks for `de-AT.json` a
 _Failed to load resource: the server responded with a status of 404 (Not Found)_. Your
 mod still works, but the errors look like a fault. The list stops them.
 
-**The list works from the version of Mod Translations after 1.1.0.** Version 1.1.0 and
-older ignore it: they read your files as if there were no list, so the errors stay. Write
-the list anyway, so that the errors stop when players get the newer version.
+**The list works from Mod Translations 1.2.0.** Version 1.1.0 and older ignore it: they
+read your files as if there were no list, so the errors stay. Write the list anyway, so
+that the errors stop when players get the newer version.
 
 While you have 1.1.0, the [test](#testing-your-translations) cannot check the list. Your
 text shows translated even when the list has one of the mistakes below. With the newer
@@ -84,7 +84,7 @@ list by hand: each name is the name of one of your files without `.json`, and ea
 has its name in the list.
 
 The list stops only your own mod's errors. Another mod that ships translations without a
-list, such as GWO 7.11.4, still shows the same red error for its own files.
+list, such as GWO 7.11.4 and earlier, still shows the same red error for its own files.
 
 Two mistakes are easy to make:
 
