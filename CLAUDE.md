@@ -488,9 +488,9 @@ fail silently: the text just stays English. The `[ModTranslations]` log line (se
    no files, and no log line. Mod Translations 1.1.0 reads only `root` from the options
    and ignores `languages`, so with 1.1.0 neither mistake shows: check the list against
    the files by hand. Mod Translations 1.2.0 honours it, and its README describes it.
-   The list stops only this mod's requests: GWO up to 7.11.4 registers without one, so
-   with it a regional locale still logs GWO's own not-found lines. GWO 7.12.0 registers
-   with one, which stops them on Mod Translations 1.2.0.
+   The list stops only this mod's requests: GWO 7.2.0 to 7.11.4 registers without one,
+   so even on Mod Translations 1.2.0 a regional locale still logs GWO's own not-found
+   lines. GWO 7.12.0 registers with one, which stops them on Mod Translations 1.2.0.
 3. **`scenes.global_mod_list`, and no scene list.** Add
    `"global_mod_list": ["coui://ui/mods/<identifier>/translations.js"]` beside the three
    existing scene keys. This is the one loader that does not follow the

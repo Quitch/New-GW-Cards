@@ -75,16 +75,16 @@ mod still works, but the errors look like a fault. The list stops them.
 
 **The list works from Mod Translations 1.2.0.** Version 1.1.0 and older ignore it: they
 read your files as if there were no list, so the errors stay. Write the list anyway, so
-that the errors stop when players get the newer version.
+that the errors stop when players get 1.2.0.
 
 While you have 1.1.0, the [test](#testing-your-translations) cannot check the list. Your
-text shows translated even when the list has one of the mistakes below. With the newer
-version, the same mistake turns some or all of your text back to English. So check the
-list by hand: each name is the name of one of your files without `.json`, and each file
-has its name in the list.
+text shows translated even when the list has one of the mistakes below. With 1.2.0, the
+same mistake turns some or all of your text back to English. So check the list by hand:
+each name is the name of one of your files without `.json`, and each file has its name in
+the list.
 
 The list stops only your own mod's errors. Another mod that ships translations without a
-list, such as GWO 7.11.4 and earlier, still shows the same red error for its own files.
+list, such as GWO 7.2.0 to 7.11.4, still shows the same red error for its own files.
 
 Two mistakes are easy to make:
 
