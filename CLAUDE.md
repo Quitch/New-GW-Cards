@@ -105,8 +105,8 @@ If the user has no mod folder yet, create one before writing any card:
    no effect in a solo war. With `false`, a viewer's own card mods reach the battle only
    through the host: the host deals the viewer's tech cards from the host's deck, so a
    card mod's tech cards reach a viewer only when the host has the mod too. Under
-   per-player tech, GWO's next release (after v7.11.4) locks a viewer's loadout from a
-   mod the host lacks, or one the host's mod registers only outside `gw_play`
+   per-player tech, GWO from v7.12.0 locks a viewer's loadout from a mod the host
+   lacks, or one the host's mod registers only outside `gw_play`
    (Quitch/GW-AI-Overhaul#731). In v7.11.4 a loadout from a mod the host lacks was
    offered and then gave the viewer nothing in battle (Quitch/GW-AI-Overhaul#699). `docs/releasing.md`, "Sharing your mod in a co-op war",
    is the author-facing explanation.
@@ -203,7 +203,7 @@ bank too, through `gwoCard.loadout`), one apply at a time, each against a
 changed: units unlocked, unit stats modded, AI mods, and Sub Commanders and card slots
 added. It reads the card's ID only to treat an ID containing `_start_` as a loadout
 (`isLoadout` in `gw_play/cards_coop_ai_tech.js`). GWO's doc says "never by its id" up to
-v7.11.4; Quitch/GW-AI-Overhaul#704 adds the `_start_` rule for the next release. GWO's `docs/tech-cards.md`, "How AI players judge a card", is the
+v7.11.4, and gives the `_start_` rule from v7.12.0 (Quitch/GW-AI-Overhaul#704). GWO's `docs/tech-cards.md`, "How AI players judge a card", is the
 authority. What that means for a card, all of it silent when wrong:
 
 - **`buff` runs speculatively**, for cards nobody takes. It must be deterministic for a
@@ -293,7 +293,7 @@ function in its `ops` table.
   path where the file name now sits. See the section below — this is the failure that is
   hardest to spot.
 - **`clone` is advanced — avoid it**, as `docs/changing-units.md` says. GWO up to
-  v7.11.4 also has `eval`; Quitch/GW-AI-Overhaul#723 removes it for the next release.
+  v7.11.4 also has `eval`; v7.12.0 removes it (Quitch/GW-AI-Overhaul#723).
 - **`dull` removes units only, after every card's `buff`, and every copy.** So it lists
   only the units the card forbids. Listing a unit the card itself grants means the player
   never gets it, silently. A loadout's `dulls` forbid their units for the whole war.
@@ -487,9 +487,10 @@ fail silently: the text just stays English. The `[ModTranslations]` log line (se
    (`[ModTranslations] languages must be an array of language names …; <id> not registered`),
    no files, and no log line. Mod Translations 1.1.0 reads only `root` from the options
    and ignores `languages`, so with 1.1.0 neither mistake shows: check the list against
-   the files by hand. The release after 1.1.0 honours it, and its README describes it.
-   The list stops only this mod's requests: GWO 7.11.4 registers without one, so a
-   regional locale still logs GWO's own not-found lines.
+   the files by hand. Mod Translations 1.2.0 honours it, and its README describes it.
+   The list stops only this mod's requests: GWO 7.2.0 to 7.11.4 registers without one,
+   so even on Mod Translations 1.2.0 a regional locale still logs GWO's own not-found
+   lines. GWO 7.12.0 registers with one, which stops them on Mod Translations 1.2.0.
 3. **`scenes.global_mod_list`, and no scene list.** Add
    `"global_mod_list": ["coui://ui/mods/<identifier>/translations.js"]` beside the three
    existing scene keys. This is the one loader that does not follow the
