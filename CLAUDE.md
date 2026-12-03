@@ -412,8 +412,9 @@ object; `squad` naming a template that does not exist; `silence` on `platoon` (n
 `platoon_builds` entry has `builders`). Damage, silently: a missing `toBuild` matches
 every entry with no `to_build` (fabber task entries); a missing `value` on `replace`,
 `new`, or `squad` writes `undefined` into the matched entries (so does one on `append` or
-`prepend` in GWO v7.13.0 and earlier, as `NaN` or a string that starts with `undefined`
-for `prepend` and ends with it for `append`; later versions write nothing); `silence` with no `except` zeroes every entry in scope. A `new` with `idToMod`
+`prepend` in GWO v7.13.0 and earlier, as `NaN`, a string that starts with `undefined`
+for `prepend` and ends with it for `append`, or an `undefined` element in a list; later
+versions write nothing); `silence` with no `except` zeroes every entry in scope. A `new` with `idToMod`
 and no `value` pushes `undefined` into every test group, and a later `append`, `prepend`,
 `replace`, or `unset` that falls through to those tests (by `matchAll` or `refId`) then
 throws on it: `applyAiMods: op threw` names that later descriptor, not the `new`. A

@@ -66,8 +66,10 @@ A missing label does not always do nothing:
 
 `append` and `prepend` add to a list, to a string only when `value` is a string, and to
 a number only when `value` is a finite number. They leave any other field as it is. GWO
-v7.13.0 and earlier join a list `value` into a string field, and turn a number field into
-a string when `value` is a string.
+v7.13.0 and earlier combine `value` with any field they reach: for example `5` on the
+string `"abc"` gives `"abc5"`, a list `value` on a string field joins the list into it,
+and `"x"` or `[1]` on a number field turns it into a string. A `value` of `null` is
+written too.
 
 Most mistakes show no error, so check each change against the table.
 
