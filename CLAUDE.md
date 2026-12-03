@@ -404,7 +404,8 @@ Penchant files.
 `append`/`prepend`/`replace`/`unset` with no `idToMod`; `replace` against a field the
 entry does not already have (it cannot create one; under `matchAll`, or with a `refId`
 that a test matches, it falls through to the build conditions and changes each matched
-test whose field is truthy); `remove` whose `value` is not an exact copy of a whole test
+test that has the field: after GWO v7.13.0 whatever its value, in v7.13.0 and earlier only
+a truthy one); `remove` whose `value` is not an exact copy of a whole test
 object; `squad` naming a template that does not exist; `silence` on `platoon` (no
 `platoon_builds` entry has `builders`). Damage, silently: a missing `toBuild` matches
 every entry with no `to_build` (fabber task entries); a missing `value` on `append`,
