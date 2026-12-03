@@ -56,12 +56,20 @@ A missing label does not always do nothing:
 
 - Without `toBuild`, an `append`, `prepend`, `replace`, `unset`, `remove`, or `new`
   changes every entry that has no `to_build` name. Some `fabber` entries have none.
-- Without `value`, `append`, `prepend`, `replace`, `new`, and `squad` write an empty value
-  into the entry, which can break it.
+- Without `value`, `replace`, `new`, and `squad` write an empty value into the entry,
+  which can break it. `append` and `prepend` write nothing; GWO v7.13.0 and earlier
+  write one for them too.
 - Without `idToMod`, `append`, `prepend`, `replace`, and `unset` change nothing.
 - A few mistakes show an error in the Console: `silence` without `value`, `load` without
   `type`, and a change without `op` or with a misspelled one. See
   [Messages you may see](troubleshooting.md#messages-you-may-see).
+
+`append` and `prepend` add to a list, to a string only when `value` is a string, and to
+a number only when `value` is a finite number. They leave any other field as it is. GWO
+v7.13.0 and earlier combine `value` with any field they reach: for example `5` on the
+string `"abc"` gives `"abc5"`, a list `value` on a string field joins the list into it,
+and `"x"` or `[1]` on a number field turns it into a string. A `value` of `null` is
+written too.
 
 Most mistakes show no error, so check each change against the table.
 
@@ -144,7 +152,7 @@ When an `append`, `prepend`, `replace`, or `unset` does not match the entry itse
 entry lacks `idToMod`, or `refId` does not hold `refValue`), GWO looks at the tests in
 the entry's `build_conditions` instead. It changes the tests where `refId` holds
 `refValue`. `replace` changes every one of those tests that has `idToMod`, whatever its
-value. `append` and `prepend` change the ones that have it with any value but `null`.
+value. `append` and `prepend` change the ones they can add to, as described above.
 GWO v7.13.0 and earlier change only the tests whose value at `idToMod` is a list, or is
 not empty, `null`, `0`, or `false`. `unset` removes `idToMod` from every one of the matching
 tests. A `refValue` that is a list never matches a test.
