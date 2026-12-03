@@ -405,13 +405,15 @@ Penchant files.
 entry does not already have (it cannot create one; under `matchAll`, or with a `refId`
 that a test matches, it falls through to the build conditions and changes each matched
 test that has the field: after GWO v7.13.0 whatever its value, in v7.13.0 and earlier only
-a truthy one); `remove` whose `value` is not an exact copy of a whole test
+a truthy one); after GWO v7.13.0, `append`/`prepend` on a field they cannot add to (they
+add to a list, to a string only with a string, and to a number only with a finite number);
+`remove` whose `value` is not an exact copy of a whole test
 object; `squad` naming a template that does not exist; `silence` on `platoon` (no
 `platoon_builds` entry has `builders`). Damage, silently: a missing `toBuild` matches
-every entry with no `to_build` (fabber task entries); a missing `value` on `append`,
-`prepend`, `replace`, `new`, or `squad` writes `undefined` (or `NaN`, or a string that
-starts with `undefined` for `prepend` and ends with it for `append`) into the matched
-entries; `silence` with no `except` zeroes every entry in scope. A `new` with `idToMod`
+every entry with no `to_build` (fabber task entries); a missing `value` on `replace`,
+`new`, or `squad` writes `undefined` into the matched entries (so does one on `append` or
+`prepend` in GWO v7.13.0 and earlier, as `NaN` or a string that starts with `undefined`
+for `prepend` and ends with it for `append`; later versions write nothing); `silence` with no `except` zeroes every entry in scope. A `new` with `idToMod`
 and no `value` pushes `undefined` into every test group, and a later `append`, `prepend`,
 `replace`, or `unset` that falls through to those tests (by `matchAll` or `refId`) then
 throws on it: `applyAiMods: op threw` names that later descriptor, not the `new`. A
