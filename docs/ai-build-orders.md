@@ -146,7 +146,7 @@ the entry's `build_conditions` instead. It changes the tests where `refId` holds
 `refValue`. `replace` changes every one of those tests that has `idToMod`, whatever its
 value. `append` and `prepend` change the ones that have it with any value but `null`.
 GWO v7.13.0 and earlier change only the tests whose value at `idToMod` is a list, or is
-not empty, `0`, or `false`. `unset` removes `idToMod` from every one of the matching
+not empty, `null`, `0`, or `false`. `unset` removes `idToMod` from every one of the matching
 tests. A `refValue` that is a list never matches a test.
 `matchAll: true` selects every test on the entry instead, with the same limits.
 
