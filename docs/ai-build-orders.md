@@ -22,12 +22,12 @@ Each change is written with these labels:
   `factory` (what factories build), `platoon` (how units are grouped), or `template`
   (the shape of those groups).
 - `op`: the kind of change: `load`, `append`, `prepend`, `replace`, `unset`, `remove`,
-  `new`, `silence`, or `squad`. `squad` works only on `template`. All the others except
+  `new`, `silence`, `widen`, or `squad`. `squad` works only on `template`. All the others except
   `load` work only on `fabber`, `factory`, and `platoon`. An op aimed at the wrong `type`
   does nothing and reports nothing, so check the pair.
 - `value`: the value to apply. `unset` takes no `value`.
-- `toBuild`: which entry in the AI's build list to change (not needed for `load` or
-  `silence`).
+- `toBuild`: which entry in the AI's build list to change (not needed for `load`,
+  `silence`, or `widen`).
 - `idToMod`: which part of that entry to change, for example `builders` or `priority`.
 - `refId` and `refValue`: optional. Make the change only when the entry's value at
   `refId` is exactly `refValue`: the whole value, and for a list, the same names in the
@@ -44,7 +44,7 @@ Each op needs a particular set of these labels:
 
 | `op`                           | needs, besides `type`         |
 | ------------------------------ | ----------------------------- |
-| `load`, `silence`              | `value`                       |
+| `load`, `silence`, `widen`     | `value`                       |
 | `append`, `prepend`, `replace` | `toBuild`, `idToMod`, `value` |
 | `unset`                        | `toBuild`, `idToMod`          |
 | `remove`, `new`, `squad`       | `toBuild`, `value`            |
@@ -239,6 +239,40 @@ of names, but `except` can be an empty list. **Always write `except`.** Without 
 `silence` stops every entry whose builders are all in `value.builders`, and reports
 nothing. A missing `value` shows an error that starts `applyAiMods: op threw` in the
 Console, and the change is skipped.
+
+### Count your changed units as before — `widen`
+
+`widen` needs a GWO release after v7.13.0. Earlier versions show
+`Invalid AI mod operation` in the Console and skip it.
+
+The AI counts units by their types, for example `Structure & Basic & SurfaceDefense`
+for its basic defence towers, and builds more until the count reaches a limit. If your
+card takes a type away from units, those counts stop finding them, and the AI can keep
+building. GWO's Nomad Commander takes `Structure` away from the structures it makes
+mobile. So it gives them a spare type of its own, `Custom49`, and widens `Structure` by
+it:
+
+```js
+inventory.addAIMods([
+  {
+    type: "fabber", // fabber, factory, or platoon
+    op: "widen",
+    value: { type: "Structure", also: "Custom49" },
+  },
+]);
+```
+
+Every `Structure` in the build conditions and placement rules of that `type` of file
+becomes `(Structure | Custom49)`, so they count both. Each name must be a single type
+name, with no spaces or symbols, or the change does nothing and reports nothing. Give your
+units the second type with an `addMods` `push` onto `unit_types`, and pick a type that no
+other mod's units use.
+
+`widen` changes every entry: it uses only `type`, `op`, `value`, and `treeOnly`, and
+ignores `toBuild`, `idToMod`, `refId`, `refValue`, and `matchAll`. It runs after every
+other AI change, so a `refValue` still finds the type as the AI's file writes it. A
+second copy of the same `widen` changes nothing. GWO's Nomad Commander widens only
+`fabber` and `factory`, so that platoons still treat its structures as mobile units.
 
 ### `new`, `remove`, and `squad`
 
