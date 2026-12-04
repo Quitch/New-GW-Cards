@@ -362,6 +362,7 @@ see "What a missing or wrong field does" below.
 | `unset`                        | `toBuild`, `idToMod`             |
 | `remove`, `new`                | `toBuild`, `value`               |
 | `silence`                      | `value` (`{ builders, except }`) |
+| `widen`                        | `value` (`{ type, also }`)       |
 | `squad`                        | `toBuild`, `value`               |
 
 `new` reads `idToMod` as a flag. When it is truthy, `value` is one test object, pushed
@@ -370,9 +371,9 @@ list of tests), added as a new group. GWO's cards use both: `gwaio_upgrade_icaru
 group form, `nem_start_planetary.js` the flag form (`idToMod: true`). A single test with
 no `idToMod` adds a malformed group.
 
-`squad` works only with `type: "template"`; the other seven (`append`, `prepend`,
-`replace`, `unset`, `remove`, `new`, `silence`) work only with `fabber`, `factory`, and
-`platoon`. `unset` deletes `idToMod` from the matched entry and honours `refId`/
+`squad` works only with `type: "template"`; the other eight (`append`, `prepend`,
+`replace`, `unset`, `remove`, `new`, `silence`, `widen`) work only with `fabber`,
+`factory`, and `platoon`. `unset` deletes `idToMod` from the matched entry and honours `refId`/
 `refValue`/`matchAll` like `replace`.
 
 Getting that pairing wrong quietly does nothing, in both directions: a build op finds no
@@ -395,8 +396,8 @@ value, list order included, as the earlier descriptors in the hand left it. A ca
 appends to `builders` first stops a later card's `refValue: ["X"]` from matching. Only
 `append`, `prepend`, `replace`, and `unset` read `refId`/`refValue`. `remove` and `new`
 ignore them and change every entry with that `to_build`, in every AI tree; `squad`
-(which matches a template key) and `silence` and `load` (which read no `toBuild`)
-ignore them too. And `refId: "priority"` cannot pick out the TITANS tree from the others:
+(which matches a template key) and `silence`, `widen`, and `load` (which read no
+`toBuild`) ignore them too. And `refId: "priority"` cannot pick out the TITANS tree from the others:
 every TITANS combination of build kind, `to_build`, and `priority` also appears in GWO's
 Penchant files.
 
@@ -437,6 +438,22 @@ where listed) is in `value.builders`. It ignores
 when a card changes what a builder can build and the AI must stop ordering everything else
 from that builder. A missing `value` throws, so `applyAiMods` logs
 `applyAiMods: op threw` and skips it.
+
+**`op: "widen"`** (GWO after v7.13.0; v7.13.0 logs `Invalid AI mod operation` and
+skips it). `value` is `{ type: "Structure", also: "Custom49" }`, two unit type names
+(`/^\w+$/`); anything else does nothing, silently. In every file of its `type` it
+rewrites each whole-word `type` in every test's `unit_type_string0` and
+`unit_type_string1`, and in every placement rule's `unit_count_rules`
+`unit_type_string`, as `(Structure | Custom49)`, keeping a group it has already
+written, so a repeat counts the same units. Bare names only: a name that starts with
+`UNITTYPE_`, in `type` or `also`, makes it do nothing. The `unit_types` push that gives
+units the second type does take the prefix (`UNITTYPE_Custom49`). It runs after every
+other op (`orderOfOperations`), so a `refValue` matches the expression as the earlier
+descriptors left it, before the widen rewrites it. It ignores `toBuild`, `idToMod`, `refId`, `refValue`,
+and `matchAll`, and it reads `treeOnly`. Use it when a card pulls a type from units that
+the AI's counts name: push a spare `UNITTYPE_Custom<n>` onto those units and widen the
+type by it. Worked example: `<GWO>` `cards/gwaio_start_nomad.js` (`Custom49`,
+`fabber` and `factory` only, so platoons still take the units as mobile).
 
 **`op: "load"`.** It reads `/pa/ai_tech/<folder>/<value>` from your own mod, where the
 folder follows from `type` (`fabber_builds/`, `factory_builds/`, `platoon_builds/`,
