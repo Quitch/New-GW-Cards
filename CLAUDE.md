@@ -445,7 +445,8 @@ skips it). `value` is `{ type: "Structure", also: "Custom49" }`, two unit type n
 rewrites each whole-word `type` in every test's `unit_type_string0` and
 `unit_type_string1`, and in every placement rule's `unit_count_rules`
 `unit_type_string`, as `(Structure | Custom49)`, keeping a group it has already
-written, so a second copy changes nothing. It runs after every other op
+written, so a repeat counts the same units. Bare names only: `UNITTYPE_Structure`
+matches no expression, so it does nothing. It runs after every other op
 (`orderOfOperations`), so a `refValue` matches the stock expression and the widen then
 rewrites what the other ops wrote. It ignores `toBuild`, `idToMod`, `refId`, `refValue`,
 and `matchAll`, and it reads `treeOnly`. Use it when a card pulls a type from units that
