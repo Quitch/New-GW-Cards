@@ -445,10 +445,11 @@ skips it). `value` is `{ type: "Structure", also: "Custom49" }`, two unit type n
 rewrites each whole-word `type` in every test's `unit_type_string0` and
 `unit_type_string1`, and in every placement rule's `unit_count_rules`
 `unit_type_string`, as `(Structure | Custom49)`, keeping a group it has already
-written, so a repeat counts the same units. Bare names only: `UNITTYPE_Structure`
-matches no expression, so it does nothing. It runs after every other op
-(`orderOfOperations`), so a `refValue` matches the stock expression and the widen then
-rewrites what the other ops wrote. It ignores `toBuild`, `idToMod`, `refId`, `refValue`,
+written, so a repeat counts the same units. Bare names only: a name that starts with
+`UNITTYPE_`, in `type` or `also`, makes it do nothing. The `unit_types` push that gives
+units the second type does take the prefix (`UNITTYPE_Custom49`). It runs after every
+other op (`orderOfOperations`), so a `refValue` matches the expression as the earlier
+descriptors left it, before the widen rewrites it. It ignores `toBuild`, `idToMod`, `refId`, `refValue`,
 and `matchAll`, and it reads `treeOnly`. Use it when a card pulls a type from units that
 the AI's counts name: push a spare `UNITTYPE_Custom<n>` onto those units and widen the
 type by it. Worked example: `<GWO>` `cards/gwaio_start_nomad.js` (`Custom49`,
