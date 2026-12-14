@@ -274,8 +274,8 @@ inventory.addMods(
 ```
 
 To make a unit faster or slower, use `gwoCard.navigationScale(amount)` in place of the
-`path: value` pairs. It changes speed and turning by the amount, and braking and
-acceleration by the amount squared:
+`path: value` pairs. It changes speed and turning by the amount, and braking,
+acceleration and turning acceleration by the amount squared:
 
 ```js
 inventory.addMods(
