@@ -285,8 +285,9 @@ function in its `ops` table.
   It changes speed and turning by `k`, and braking, acceleration and turning acceleration
   (`turn_accel`) by `k * k`, so the unit keeps its braking distance
   (`move_speed² / (2 × brake)`). `gwoCard.paths.navigation` with one value makes that
-  distance `k` times longer. Past 150 the server logs `distanceToStartBraking ... VERY
-  LARGE`, and stacked cards get there. `navigationScale` needs a GWO release after v7.13.0.
+  distance `k` times longer. Past 150 the server logs a `distanceToStartBraking`
+  warning, and stacked cards get there. `navigationScale` needs a GWO release after
+  v7.13.0.
 - **The file must be in play.** It has to be a unit the player was granted, or reachable
   from one, or listed in `model.gwoSpecs`. Otherwise GWO logs
   `Warning: File not found in mod` followed by the descriptor as JSON (`<GWO>`
