@@ -275,7 +275,8 @@ inventory.addMods(
 
 To make a unit faster or slower, use `gwoCard.navigationScale(amount)` in place of the
 `path: value` pairs. It changes speed and turning by the amount, and braking,
-acceleration and turning acceleration by the amount squared:
+acceleration, and turning acceleration by the amount squared. Turning acceleration
+(`turn_accel`) changes only where the unit has one, such as ships and titans:
 
 ```js
 inventory.addMods(
@@ -283,10 +284,13 @@ inventory.addMods(
 );
 ```
 
-The square keeps the distance the unit needs to stop. With `gwoCard.paths.navigation`
-and one amount, that distance grows by the amount with every card. Once it passes 150, the
-server log shows a `distanceToStartBraking` warning. `navigationScale` needs a GWO release
-after v7.13.0.
+The square keeps the distance the unit needs to stop, `move_speed² / (2 × brake)`. With
+`gwoCard.paths.navigation` and one amount, that distance grows by the amount with every
+card. Once it passes 150, the server log shows a `distanceToStartBraking` warning.
+
+`navigationScale` needs a GWO release after v7.13.0. On v7.13.0 or earlier it does not
+exist, so the card stops with an error when it is applied, and the log shows
+`GWO card <id> threw in buff`.
 
 To change something else in the same pass, merge it in:
 `_.assign(gwoCard.navigationScale(1.25), { max_health: 1.5 })`.
