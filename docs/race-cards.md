@@ -13,8 +13,10 @@ server mod for these.
 **You don't need a separate card for each race to change ordinary units.** A card that
 changes `gwoUnit.dox` or `gwoGroup.botsBasicMobile` also changes the Legion, Bugs, and
 Exiles units that those stock units reach, and the add-on units they reach. GWO finds them
-for you. Write a race card only when you want to change one particular unit of a race or an
-add-on.
+for you. An upgrade card, with `_upgrade_` in its ID, is the exception: its changes do not
+reach add-on units (see
+[Which races get an upgrade card](tech-cards.md#which-races-get-an-upgrade-card)). Write a
+race card only when you want to change one particular unit of a race or an add-on.
 
 GWO matches each race unit to stock units by two things, both read from the unit's own
 types:
@@ -56,8 +58,12 @@ what a unit is stays on the stock unit: its `unit_types`, `buildable_types`, `to
 `base_spec`, `command_caps`, `model`, `display_name`, `description`, `si_name`,
 `transportable`, `transporter`, or `attachable`. A change marked `exact: true` also stays
 on the stock unit. Once any card makes such a change to a unit, no other change to that
-unit reaches the race units either. Keep `_upgrade_` in the ID of a card like that, or
-give its entry `races: ["mla"]` (see the warning below).
+unit reaches the race or add-on units either. Keep `_upgrade_` in the ID of a card like
+that (see the warning below): for an MLA player, GWO keeps all of an upgrade card's changes
+on the stock unit, so they do not stop other cards' changes from reaching add-on units.
+`races: ["mla"]` on the card's entry also keeps the card from the other races, but GWO
+does not keep its changes on the stock unit: its value changes reach add-on units, and its
+change to what the unit is stops other cards' changes from reaching them.
 
 > **Warning:** GWO offers a card whose ID contains `_upgrade_` only to MLA players, unless
 > the card's `model.gwoCardsToUnits` entry names race or add-on units or has a `races`
