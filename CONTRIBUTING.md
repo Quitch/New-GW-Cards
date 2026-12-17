@@ -230,8 +230,9 @@ templates here follow it:
   `docs/tech-cards.md` ("Which races get an upgrade card"): an ID with `_upgrade_` (other
   than `_upgrade_subcommander` and `_upgrade_ubercannon`) reaches MLA alone unless its
   `model.gwoCardsToUnits` entry names race units or has `races`, and that includes a card
-  with no entry. GWO's `raceCanDeal` in `shared/cards_deal_helpers.js` is the code. These
-  places restate part of it and link to that section. Keep them consistent:
+  with no entry. GWO's `raceCanDeal` in `shared/cards_deal_helpers.js` is the code, and
+  its `upgradeMods` keeps the same cards' changes off add-on units. These places restate
+  part of it and link to that section. Keep them consistent:
   `docs/tech-cards.md` (`model.gwoCardsToUnits`), `docs/race-cards.md` (the `_upgrade_`
   warning and step 2), and `docs/troubleshooting.md`. A loadout's `races` is a separate
   rule, in `docs/loadouts.md`.

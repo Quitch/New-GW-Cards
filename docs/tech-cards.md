@@ -261,6 +261,13 @@ Two things in the card's
 replace this rule: race or add-on units in `units`, and a `races` list. IDs that contain
 `_upgrade_subcommander` or `_upgrade_ubercannon` are exempt from the rule.
 
+The same rule keeps an upgrade card's changes off add-on units. For an MLA player with an
+add-on, such as Second Wave, every change the card makes stays on the unit, weapon, or
+ammo it names, and the card's tooltip lists no add-on unit. The two things in the entry
+and the exempt IDs let the card's changes reach add-on units, as before. This needs a GWO
+release after v7.13.0. Earlier versions also apply an upgrade card's changes to the
+add-on units that stand for the MLA unit it names.
+
 The rule also applies to a card that has no entry, or an empty `units` list, such as a
 card in
 [`model.gwoCardsWithoutTooltip`](#modelgwocardswithouttooltip--tech-cards-with-no-unit-tooltip-in-tech_cardsjs).

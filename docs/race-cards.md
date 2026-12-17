@@ -62,9 +62,10 @@ give its entry `races: ["mla"]` (see the warning below).
 > **Warning:** GWO offers a card whose ID contains `_upgrade_` only to MLA players, unless
 > the card's `model.gwoCardsToUnits` entry names race or add-on units or has a `races`
 > list. An upgrade card is tuned to one MLA unit, so GWO does not pass it on to the other
-> races. If a card that changes stock units must reach every race, leave `_upgrade_` out
-> of its ID. [Which races get an upgrade card](tech-cards.md#which-races-get-an-upgrade-card)
-> gives the whole rule. For a loadout, put `races` on the loadout's own entry instead (see
+> races, and its changes do not reach add-on units. If a card that changes stock units
+> must reach every race, leave `_upgrade_` out of its ID.
+> [Which races get an upgrade card](tech-cards.md#which-races-get-an-upgrade-card) gives
+> the whole rule. For a loadout, put `races` on the loadout's own entry instead (see
 > [Loadouts](loadouts.md#races--the-races-that-can-use-a-loadout)).
 
 ## 1. Name the unit
