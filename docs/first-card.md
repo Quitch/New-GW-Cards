@@ -20,8 +20,9 @@ The file name, without the `.js`, is the card's **ID**. Here the ID is `mym_upgr
   the game's cards and to GWO's cards.
 - `_upgrade_` tells GWO that the card is made for one unit of the base game. GWO offers
   such a card only to players of the base game's own army, and not to players of another
-  race, such as Legion. [Cards for another race or an add-on](race-cards.md) explains
-  races, but you don't need them for this card.
+  race, such as Legion. Its changes do not reach the units that an add-on, such as Second
+  Wave, adds. [Cards for another race or an add-on](race-cards.md) explains races and
+  add-ons, but you don't need them for this card.
 
 ## 2. Fill in the card
 

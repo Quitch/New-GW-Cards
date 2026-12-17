@@ -315,7 +315,7 @@ stock unit gets the change on the wrong item.
 
 To change one of these ranges, name the item by its layer and channel with
 `gwoCard.observerPath(layer, channel, "radius")`. Do not use its number in the list.
-Then race and add-on units get the same change:
+Then the race and add-on units that the card reaches get the same change:
 
 ```js
 inventory.addMods(
