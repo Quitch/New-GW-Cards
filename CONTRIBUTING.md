@@ -118,7 +118,7 @@ There are two separate trees in `ui/`:
   - `tech_cards.js` (`gw_play`) → `model.gwoCards` (the
     deck) and `model.gwoCardsToUnits` (the unit associations for the tooltip). It can also
     use `model.gwoCardsWithoutTooltip`, for tech cards that must show no affected-units
-    tooltip.
+    tooltip, and `model.gwoReplicateCards`, for cards that GWO's Replicate stars offer.
   - `specs.js` (the `gw_play` scene) → `model.gwoSpecs`. Use it for a file that a card
     gives to a unit that does not already use it: a file borrowed from another unit, or
     one that no unit uses, such as the Ares stomp. GW copies every file that a player's
@@ -137,10 +137,10 @@ new `model` page.** A loader must therefore appear under every scene that needs 
 That is why `start_cards.js` appears three times and `decks.js` twice. A loader appears
 only under the scenes that read its data, as the scene table in GWO's `docs/tech-cards.md`
 lists them: `model.gwoCards`, `model.gwoCardsToUnits`, `model.gwoCardsWithoutTooltip`,
-and `model.gwoSpecs` are read only in `gw_play`, and `model.gwoDecks` only in `gw_start`
-and `gw_play`. If you register loadouts only in `gw_start`, they are absent from the
-`gw_play` treasure pool, so the game can never award them, and they are also absent from
-the co-op loadout picker.
+`model.gwoReplicateCards`, and `model.gwoSpecs` are read only in `gw_play`, and
+`model.gwoDecks` only in `gw_start` and `gw_play`. If you register loadouts only in
+`gw_start`, they are absent from the `gw_play` treasure pool, so the game can never award
+them, and they are also absent from the co-op loadout picker.
 
 ### Translations
 

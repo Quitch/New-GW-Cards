@@ -159,6 +159,14 @@ wrong and fails quietly. The template's three example cards are one of each shap
 - Tech card → push the ID to `model.gwoCards` in `tech_cards.js`, **and** describe its
   affected units in `model.gwoCardsToUnits`. A card that changes no units goes in
   `model.gwoCardsWithoutTooltip` instead, or GWO warns about missing tooltip data.
+- Card for the Replicate stars (GWO after v7.13.0; earlier versions ignore the list) →
+  push the ID to `model.gwoReplicateCards` in `tech_cards.js`, and give it a
+  `model.gwoCardsToUnits` or `model.gwoCardsWithoutTooltip` entry as any tech card. It is
+  offered only at a Replicate star unless it is also in `model.gwoCards`. Its own `deal`
+  sets its chance in the pool, as in the deck. `replicatePool.CHANCE`, from
+  `coui://ui/mods/com.pa.quitch.gwaioverhaul/shared/replicate_pool.js`, is the chance of
+  each of GWO's pool cards; that file is absent in v7.13.0 and earlier, so a card that
+  requires it does not load there. See `docs/advanced.md`.
 - Loadout → push `{ id: "…" }` to `model.gwoStartingCards` (available immediately) or
   `model.gwoNewStartCards` (must be earned) in `start_cards.js`, never both. A loadout
   ID **must contain `_start_`** (GWO's `isStartLoadoutCardId` test) and **must not begin

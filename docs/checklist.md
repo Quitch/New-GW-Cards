@@ -49,6 +49,14 @@ each item as you complete it.
 - [ ] Listed the card in `model.gwoCardsToUnits` in `tech_cards.js`, or in
       `model.gwoCardsWithoutTooltip` if it changes no units.
 
+**If your card is for the Replicate stars, also:**
+
+- [ ] Added the card's ID to `model.gwoReplicateCards` in `tech_cards.js`. Add it to
+      `model.gwoCards` as well only if the other stars should offer it too (see
+      [Cards for the Replicate stars](advanced.md#cards-for-the-replicate-stars--modelgworeplicatecards-in-tech_cardsjs)).
+- [ ] If the card's `deal` uses `replicatePool.CHANCE`, added GWO's `replicate_pool.js` to
+      the card's `define([` block, and `replicatePool` to its `function (...)` line.
+
 **If your card is for another race or an add-on, also:**
 
 - [ ] Named the race or add-on units with `gwoUnit.<table>.<key>`, or with raw paths for a
