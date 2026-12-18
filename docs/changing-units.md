@@ -96,10 +96,17 @@ removes its entries one by one. It does not add the list as one entry.
 `"Tank | Bot & Basic"`. This needs a GWO release after v7.13.0. Earlier versions turn
 the value into a list of the two pieces of text.
 
-Your text becomes the first clause. If that clause ends on a unit type that no unit of
-the army carries, the game stops reading there, so the unit can build nothing at all, and
-nothing reports it. So end it on a type that some unit carries in every army the card
-reaches, or add your clause at the end with `add`.
+Your text becomes the first clause, and the first clause matters. If it ends, outside
+brackets, on a unit type that no unit of the army carries, the game stops reading there:
+the unit can build nothing at all, and nothing reports it. So end your clause on a type
+that some unit carries in every army the card reaches.
+
+To put a clause at the end instead, use `add`. On text, `add` joins `value` on exactly as
+written, so give it its own separator: `" | Tank"` on `"Bot & Basic"` gives
+`"Bot & Basic | Tank"`. The game never reads a clause at the end if the first clause
+already stops it. The Colonel's own expression is one such clause in a Legion army: it
+ends on `Custom58`, which no Legion unit carries. For a unit like that, `replace` the
+whole expression.
 
 Two of these ops have limits:
 
