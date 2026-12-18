@@ -105,8 +105,8 @@ To put a clause at the end instead, use `add`. On text, `add` joins `value` on e
 written, so give it its own separator: `" | Tank"` on `"Bot & Basic"` gives
 `"Bot & Basic | Tank"`. The game never reads a clause at the end if the first clause
 already stops it. The Colonel's own expression is one such clause in a Legion army: it
-ends on `Custom58`, which no Legion unit carries. For a unit like that, `replace` the
-whole expression.
+ends on `Custom58`, which no Legion unit carries. For a unit like that, `prepend` your
+clause instead.
 
 Two of these ops have limits:
 
