@@ -98,13 +98,6 @@ differ:
 - ERROR: _Failed to load resource: the server responded with a status of 404 ()_
 - ERROR: _fetchAnnouncements failed_
 
-> **If you start PA with `--ui-backend=coherent`, do not use Chrome or Edge.** That option
-> makes PA use its old browser, and DevTools can break that browser's connection. Use the
-> [Coherent UI Debugger](https://cdn.planetaryannihilation.com/downloads/debugger-windows.zip)
-> instead. The old browser also prints _Uncaught TypeError: undefined is not a function_
-> and a warning about _Synchronous XMLHttpRequest_ on every screen. Those are not a
-> problem either.
-
 Learn these:
 
 - ERROR: _GWO card failed to load: SOME_ID_, _Start card failed to load: SOME_ID_, or

@@ -30,9 +30,8 @@ template therefore works only when GWO is installed. This repo is the sibling of
 GWO workspace (`GW-AI-Overhaul`) is the authoritative source for card examples, for unit
 IDs, and for the `referee.js` and AI-mod runtime that the cards use.
 
-This repo, like GWO, contains plain JS and JSON that the game's embedded browser loads.
-That is CEF (Chromium 150) by default, but players can still select the old Coherent UI
-(Chrome 40), so the code must parse there.
+This repo, like GWO, contains plain JS and JSON that the game's embedded browser, CEF
+(Chromium 150), loads.
 There is **no build step, no transpile step, and no bundler**. The only tooling is ESLint
 (`package.json` and `eslint.config.mjs`). Unlike GWO, this repo has **no test harness**.
 You do the other validation by hand, in the game, with Chrome or Edge DevTools. See
@@ -218,7 +217,7 @@ templates here follow it:
   callbacks exists only because their lists are empty, and the comments tell the author to
   delete it once a list uses `gwoUnit`. Keep the lists empty. Keep the example inside a
   comment, not inside the call. An author who removes the comment marks from only some
-  entries inside the call leaves a trailing comma, which Chrome 40 cannot parse. These
+  entries inside the call leaves a trailing comma, which PA's old Chrome 40 UI could not parse. These
   places state the rule. Keep them consistent: `docs/loadouts.md` (the blockquote under
   `model.gwoStartingCards`, and the bank steps), `docs/checklist.md` (the loadout item),
   `docs/testing.md` (the "failed to load" entries), `docs/troubleshooting.md`,
@@ -264,25 +263,16 @@ template and the game disagree.
 
 ## Conventions
 
-- The game code in this repo runs in PA's embedded **Chrome 40**. `ecmaVersion: 6` is a
-  parser setting, not the policy. The policy comes from the `restrict-to-es5` rule of
-  `eslint-plugin-es-x`, applied to `**/ui/**/*.js`. The tree is at `ui/**`, beside the
-  config, and the `**/` prefix protects against an author who puts their renamed copy
-  inside another folder. The config then permits again, one rule at a time, the post-ES5
-  features that Chrome 40 really contains. Each of those rules names the Chrome version
-  that added the feature. **That list of permitted features is the authoritative answer to
-  "may I use X in a card?" for language features and built-ins. A feature that is absent
-  from it is forbidden.** It says nothing about browser APIs: `globals.browser` declares
-  Web APIs that Chrome 40 lacks, such as `fetch` and `URLSearchParams`, so check those
-  against Chrome 40 by hand. The config
-  forbids everything first and then permits, so it also catches a missing _builtin_, such
-  as `Object.assign` or `Array.from`. A missing builtin fails at call time rather than at
-  parse time, so a syntax-only check does not find it. The config restates these bans with
-  their reasons: `let` and `const` (Chrome 41, and its block scoping does not conform to
-  the specification, so use `var`), block-scoped function declarations, and
-  `String.prototype.startsWith` and `String.prototype.endsWith` (PA's own polyfill takes
-  one argument, drops the position argument without a message, and returns the wrong
-  answer, so use `_.startsWith` or `_.endsWith`). The config also declares the known engine globals
+- The game code in this repo runs in PA's embedded **Chromium 150** (CEF), which runs all
+  of ES2026. `eslint-plugin-es-x`'s `no-new-in-esnext` rules, applied to `**/ui/**/*.js`,
+  forbid every later feature, syntax and built-ins alike, and `ecmaVersion: 2026` makes
+  newer syntax a parse error. The tree is at `ui/**`, beside the config, and the `**/`
+  prefix protects against an author who puts their renamed copy inside another folder.
+  es-x has no `restrict-to-es2026` preset, and es-x 9.x still files the ES2026 additions
+  under esnext, so the config turns those rules off again one at a time. The config also
+  bans a top-level `let`, `const` or `class`: every script in a scene shares one global
+  scope, so a name another script also declares is a SyntaxError that stops the script.
+  The config also declares the known engine globals
   (`api`, `model`, `_`, `requireGW`, `ko`, and the browser, jquery, and amd sets).
 - The ESLint config is a flat config. It uses `js/recommended` and
   `curly: ["error", "all"]`, and it applies the Prettier config last to disable rules that
@@ -291,11 +281,9 @@ template and the game disagree.
   `eslint-plugin-es-x`, `eslint-plugin-lodash`, and `globals`) with caret ranges.
   The `eslint-plugin-lodash` `v3` rules apply to `ui/**` only, with every
   non-`prefer-*` rule that the preset enables on (it leaves `collection-ordering` and
-  `no-unbound-this` off) and, of the `prefer-*` rules, only `prefer-get`,
-  `prefer-includes`, and `prefer-startswith` kept (there the lodash method stands in
-  for a post-ES5 feature Chrome 40 lacks). ESLint is held at 9.x because that plugin
-  calls `context.getSourceCode`, which ESLint 10 removed, and `eslint-plugin-es-x` is
-  held at 9.x for the same reason (its 10.x needs ESLint >= 10.6). It also sets `"type": "module"`,
+  `no-unbound-this` off) and every `prefer-*` rule off. ESLint is held at 9.x because
+  that plugin calls `context.getSourceCode`, which ESLint 10 removed, and
+  `eslint-plugin-es-x` is held at 9.x for the same reason (its 10.x needs ESLint >= 10.6). It also sets `"type": "module"`,
   so that Node loads the ESM file `eslint.config.mjs`. That config file is the only `.js`
   file that Node itself runs. ESLint only parses the game code, as
   `sourceType: "script"`, and Node never runs it.
@@ -324,10 +312,7 @@ alias), enable the mod, attach Chrome or Edge DevTools through `chrome://inspect
 two `Failed to load resource` errors on the start scene: a 503 from
 `services.planetaryannihilation.net/messages/` and a 404 for a YouTube thumbnail, both
 requested by stock `start.js`, and stock `start.js`'s own `fetchAnnouncements failed`
-when the announcements feed does not load. On Coherent they are an
-`Uncaught TypeError: undefined is not a function` and a deprecation warning about
-synchronous XHR, each up to once for each scene. Never point modern DevTools at a
-Coherent client: that can kill the Coherent host process. It also lists GWO's
+when the announcements feed does not load. It also lists GWO's
 `Warning: File not found in mod`, followed by the change that GWO skipped, which is
 expected whenever a card changes a unit that the player does not own. The list exists so
 that a reader does not take these messages for real failures.
