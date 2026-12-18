@@ -219,8 +219,10 @@ does not load either. If you also list the card in `model.gwoCards`, the debugge
 **Testing.** The test panel finds only the cards in `model.gwoCards` and the war's deck,
 so it does not find a card that is only in `model.gwoReplicateCards`. To test what the card
 does, add its ID to `model.gwoCards` as well while you test, and take it out again before
-you release. To see the card offered, you need the Replicate AI mod enabled, a war larger
-than Small, and a won Replicate star. If a Replicate star never offers your card, see
+you release. To see the card offered, start a new war larger than Small with the Replicate
+AI mod enabled, and win a Replicate star. GWO places Replicate stars only when it creates a
+war, so a war that you started before you enabled the mod or updated GWO has none. If a
+Replicate star never offers your card, see
 [A Replicate star never offers my card](troubleshooting.md#a-replicate-star-never-offers-my-card).
 
 **What else to know:**
@@ -231,10 +233,12 @@ than Small, and a won Replicate star. If a Replicate star never offers your card
   it. To offer it at the other stars too, also add it to `model.gwoCards`. It then has the
   same chance at every star, because the same `deal` answers for all of them.
 - One of GWO's pool cards, Replicated Card, copies a card that the player holds, and it
-  can copy yours. It copies only the parts of the card's `buff` that add up when they are
-  applied twice: a stat that it multiplies by a number other than 1, a number other than
-  0 that it adds to a stat, card slots when it adds more than one, and a Sub Commander.
-  It does not copy units that the card unlocks, or changes to what Sub Commanders build.
+  can copy yours. It can copy a card whose `buff` multiplies a stat by a number other than
+  1, adds a number other than 0 to a stat, adds a Sub Commander, or adds more than one card
+  slot. The copy applies those parts again, with every card slot that the card adds, and
+  nothing else: it does not copy units that the card unlocks, or changes to what Sub
+  Commanders build. A hidden card (one whose `visible` is not true) that adds more than
+  one card slot is never copied.
 - In a co-op war where every player has their own tech, each player and each AI player is
   offered their own choice at a Replicate star, and your card can be in it.
 

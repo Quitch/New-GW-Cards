@@ -94,7 +94,9 @@ Most other mistakes show no message at all. The rest of this page lists them by 
 
 - GWO is v7.13.0 or earlier. Those versions have no Replicate stars, and ignore
   `model.gwoReplicateCards`.
-- The war has no Replicate star: the Replicate AI mod is not enabled, or the war is Small.
+- The war has no Replicate star. GWO places them only when it creates a war, and only when
+  the Replicate AI mod is enabled and the war is larger than Small. Start a new war after
+  you enable the mod or update GWO.
 - The card's ID is not in `model.gwoReplicateCards` in `tech_cards.js`, or it is
   spelled differently from the file name. The Console shows `GWO card failed to load:`
   and the ID when the file is missing or has a mistake.
