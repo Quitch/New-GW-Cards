@@ -216,6 +216,13 @@ With GWO v7.13.0 or earlier, `replicate_pool.js` does not exist, so a card that 
 does not load either. If you also list the card in `model.gwoCards`, the debugger shows
 `GWO card failed to load:` and the card's ID.
 
+**Testing.** The test panel finds only the cards in `model.gwoCards` and the war's deck,
+so it does not find a card that is only in `model.gwoReplicateCards`. To test what the card
+does, add its ID to `model.gwoCards` as well while you test, and take it out again before
+you release. To see the card offered, you need the Replicate AI mod enabled, a war larger
+than Small, and a won Replicate star. If a Replicate star never offers your card, see
+[A Replicate star never offers my card](troubleshooting.md#a-replicate-star-never-offers-my-card).
+
 **What else to know:**
 
 - The game offers the card only at a Replicate star, and the player cannot reroll that

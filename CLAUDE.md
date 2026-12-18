@@ -128,7 +128,8 @@ fill its placeholders in.
 GWO never deals a card that is not registered. The card's ID is its file name without
 `.js`. The `model.gwo*` arrays are documented on the guide page that uses each one:
 `docs/tech-cards.md`, `docs/loadouts.md`, `docs/changing-units.md` (`gwoSpecs`),
-`docs/deal.md` (`gwoCardsGrantingAdvancedTech`), and `docs/decks.md`.
+`docs/deal.md` (`gwoCardsGrantingAdvancedTech`), `docs/advanced.md`
+(`gwoReplicateCards`), and `docs/decks.md`.
 
 Write the card in the shape its family calls for. GWO's `docs/tech-cards.md` prescribes
 the first two, and both factories live in its `shared/cards.js`:

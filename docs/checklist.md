@@ -51,9 +51,11 @@ each item as you complete it.
 
 **If your card is for the Replicate stars, also:**
 
-- [ ] Added the card's ID to `model.gwoReplicateCards` in `tech_cards.js`. Add it to
-      `model.gwoCards` as well only if the other stars should offer it too (see
-      [Cards for the Replicate stars](advanced.md#cards-for-the-replicate-stars--modelgworeplicatecards-in-tech_cardsjs)).
+- [ ] Added the card's ID to `model.gwoReplicateCards` in `tech_cards.js`, in place of
+      the `model.gwoCards` step in the blocks above. Add it to `model.gwoCards` as well
+      only if the other stars should offer it too (see
+      [Cards for the Replicate stars](advanced.md#cards-for-the-replicate-stars--modelgworeplicatecards-in-tech_cardsjs)). If you added it there only to
+      test it, took it out again.
 - [ ] If the card's `deal` uses `replicatePool.CHANCE`, added GWO's `replicate_pool.js` to
       the card's `define([` block, and `replicatePool` to its `function (...)` line.
 
