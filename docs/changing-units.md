@@ -91,6 +91,11 @@ The everyday `op` choices:
 When the `value` of `push`, `prepend`, or `pull` is itself a list, the game adds or
 removes its entries one by one. It does not add the list as one entry.
 
+`prepend` with a piece of text on a value that is a piece of text, such as a unit's
+`buildable_types`, puts your text in front: `"Tank | "` on `"Bot & Basic"` gives
+`"Tank | Bot & Basic"`. This needs a GWO release after v7.13.0. Earlier versions turn
+the value into a list of the two pieces of text.
+
 Two of these ops have limits:
 
 - `pull` can take out a number, a piece of text, `true`, `false`, or `null`. It cannot
