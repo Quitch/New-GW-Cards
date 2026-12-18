@@ -247,6 +247,13 @@ function in its `ops` table.
   index yet, or silently re-tags the entry already there, and either way the new entry
   stays untagged. So write it after. Never write two of the five ordered ops so that they
   depend on running in sequence.
+- **`prepend` on text puts the text in front** (GWO after v7.13.0; v7.13.0 and earlier
+  make a list of the two). On `buildable_types` the prepended text becomes the first
+  clause. If that clause ends, outside brackets, on a unit type no unit of the army
+  carries, the engine stops reading there and the unit can build nothing, silently. A
+  clause `add`ed at the end is never read when the first clause already stops it: the
+  Colonel's stock expression ends on `Custom58`, which no Legion unit carries. There,
+  `prepend` a clause that ends on a type every army the card reaches carries.
 - **`wipe` is a string substitution, not a delete.** `value` is `[from, to]`; a bare value
   means "delete every occurrence of it". It stringifies a value that is not a string
   first, so `wipe` on a number leaves a string.
