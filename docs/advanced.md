@@ -184,11 +184,11 @@ does at any other star.
 
 **The chance.** The game picks the offer from the pool by chance, as it does from the
 deck, so your card's `deal` works as it always does. Each of GWO's own pool cards has the
-same chance, and GWO publishes it as `CHANCE` in its file `replicate_pool.js`. Use it to
-give your card the same chance as one of GWO's, or a part of it. This is one of the few
-times that you add to a card's `define([` block. Add GWO's address as the last line of the
-list, and the name `replicatePool` as the last name on the `function (...)` line. The names
-must be in the same order as the addresses:
+same chance whenever it can be offered, and GWO publishes that chance as `CHANCE` in its
+file `replicate_pool.js`. Use it to give your card the same chance as one of GWO's, or a
+part of it. This is one of the few times that you add to a card's `define([` block. Add
+GWO's address as the last line of the list, and the name `replicatePool` as the last name
+on the `function (...)` line. The names must be in the same order as the addresses:
 
 ```js
 define([
@@ -225,11 +225,11 @@ does not load either. If you also list the card in `model.gwoCards`, the debugge
   same chance at every star, because the same `deal` answers for all of them.
 - One of GWO's pool cards, Replicated Card, copies a card that the player holds, and it
   can copy yours. It copies only the parts of the card's `buff` that add up when they are
-  applied twice: a stat change that multiplies by a number other than 1, or that adds a
-  number other than 0, more than one card slot, and a Sub Commander. It does not copy
-  units that the card unlocks, or changes to what Sub Commanders build.
-- In a co-op war, each player, and each AI player, is offered their own choice at a
-  Replicate star, and your card can be in it.
+  applied twice: a stat that it multiplies by a number other than 1, a number other than
+  0 that it adds to a stat, card slots when it adds more than one, and a Sub Commander.
+  It does not copy units that the card unlocks, or changes to what Sub Commanders build.
+- In a co-op war where every player has their own tech, each player and each AI player is
+  offered their own choice at a Replicate star, and your card can be in it.
 
 ## `keep`, `discard`, and `releaseContext` — rare parts
 
