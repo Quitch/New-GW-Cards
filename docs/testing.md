@@ -26,18 +26,16 @@ count. Nothing after the two `>` lines means no problems.
 ### What it catches
 
 - **Typing mistakes**: a missing comma, or a bracket or quotation mark that is not closed.
-- **Newer JavaScript that PA cannot run.** PA can still run its menus in a very old
-  browser, and some players use it. In that browser, modern JavaScript that you may have
-  seen elsewhere, such as `let`, `=>`, backtick strings, and `class`, does not even load,
-  and takes the whole file down with it. Your own game may run that code without a
-  problem and still break for those players. The checker knows exactly what the old
-  browser supports, and reports the rest.
-- **Functions that PA does not have**, such as `Object.assign` and `Array.from`. These are
-  worse than a typing mistake, because the file loads and the card fails only when a
-  player uses it.
+- **JavaScript newer than PA can run.** PA runs its menus in a browser built into the
+  game. That browser runs modern JavaScript, but not the newest features. Code that uses
+  one either does not load, and takes the whole file down with it, or fails only when a
+  player reaches it.
+- **A `let`, `const` or `class` outside every function.** Each file shares its names with
+  the game and every other mod. If another file uses the same name, your file does not
+  load. Use `var` there, or move it inside a function.
 
 If you are not sure whether you can use something, write it and see whether anything
-turns red. `eslint.config.mjs` holds the full list of what PA supports.
+turns red. `eslint.config.mjs` holds the rules the checker uses.
 
 ## Testing your mod
 
