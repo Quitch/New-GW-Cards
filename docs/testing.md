@@ -33,6 +33,9 @@ count. Nothing after the two `>` lines means no problems.
 - **A `let`, `const` or `class` outside every function.** Each file shares its names with
   the game and every other mod. If another file uses the same name, your file does not
   load. Use `var` there, or move it inside a function.
+- **A function declared inside a block**, such as inside an `if`. PA runs your file in a
+  mode where that function also replaces any variable with the same name in the function
+  around it. Declare it at the top of its function, or assign it to a `var`.
 
 If you are not sure whether you can use something, write it and see whether anything
 turns red. `eslint.config.mjs` holds the rules the checker uses.
