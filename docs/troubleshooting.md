@@ -65,6 +65,8 @@ Most other mistakes show no message at all. The rest of this page lists them by 
 
 - The card's ID is not in `model.gwoCards` in `tech_cards.js`. See
   [`model.gwoCards`](tech-cards.md#modelgwocards--your-tech-card-deck-in-tech_cardsjs).
+  A card that is only in `model.gwoReplicateCards` is never found by the test panel. See
+  [Cards for the Replicate stars](advanced.md#cards-for-the-replicate-stars--modelgworeplicatecards-in-tech_cardsjs).
 - The ID in `tech_cards.js` and the file name are different. The ID is the file name
   without `.js`, letter for letter.
 - The card file has a typing mistake. The Console shows `GWO card failed to load:` and
@@ -88,6 +90,19 @@ Most other mistakes show no message at all. The rest of this page lists them by 
 - The card's `model.gwoCardsToUnits` entry names units that the player's race does not
   have, or a race or add-on unit is misspelled. See
   [Cards for another race or an add-on](race-cards.md).
+
+## A Replicate star never offers my card
+
+- GWO is v7.13.0 or earlier. Those versions have no Replicate stars, and ignore
+  `model.gwoReplicateCards`.
+- The war has no Replicate star. GWO places them only when it creates a war, and only when
+  the Replicate AI mod is enabled and the war is larger than Small. Start a new war after
+  you enable the mod or update GWO.
+- The card's ID is not in `model.gwoReplicateCards` in `tech_cards.js`, or it is
+  spelled differently from the file name. The Console shows `GWO card failed to load:`
+  and the ID when the file is missing or has a mistake.
+- `deal` returns a chance of `0`, or the card's `model.gwoCardsToUnits` entry names units
+  that the player's race does not have, as for any other card.
 
 ## The card's picture is blank
 

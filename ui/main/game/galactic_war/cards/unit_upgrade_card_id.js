@@ -22,7 +22,8 @@
 // 2. Change the parts marked in CAPITALS below.
 // 3. Add the ID to tech_cards.js, in model.gwoCards and in
 //    model.gwoCardsToUnits.  The game never deals a card that is not in
-//    model.gwoCards or in a deck's cards list in decks.js.
+//    model.gwoCards, in a deck's cards list in decks.js, or in
+//    model.gwoReplicateCards.
 //
 // Do not change the define([ ... ]) block or the "function (...) {" line below
 // it.  They load the tools that the card uses.
