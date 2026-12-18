@@ -91,6 +91,23 @@ The everyday `op` choices:
 When the `value` of `push`, `prepend`, or `pull` is itself a list, the game adds or
 removes its entries one by one. It does not add the list as one entry.
 
+`prepend` with a piece of text on a value that is a piece of text, such as a unit's
+`buildable_types`, puts your text in front: `"Tank | "` on `"Bot & Basic"` gives
+`"Tank | Bot & Basic"`. This needs a GWO release after v7.13.0. Earlier versions turn
+the value into a list of the two pieces of text.
+
+Your text becomes the first clause, and the first clause matters. If it ends, outside
+brackets, on a unit type that no unit of the army carries, the game stops reading there:
+the unit can build nothing at all, and nothing reports it. So end your clause on a type
+that some unit carries in every army the card reaches.
+
+To put a clause at the end instead, use `add`. On text, `add` joins `value` on exactly as
+written, so give it its own separator: `" | Tank"` on `"Bot & Basic"` gives
+`"Bot & Basic | Tank"`. The game never reads a clause at the end if the first clause
+already stops it. The Colonel's own expression is one such clause in a Legion army: it
+ends on `Custom58`, which no Legion unit carries. For a unit like that, `prepend` your
+clause instead.
+
 Two of these ops have limits:
 
 - `pull` can take out a number, a piece of text, `true`, `false`, or `null`. It cannot
