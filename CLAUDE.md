@@ -281,6 +281,14 @@ function in its `ops` table.
   one file and `gwoCard.flatMapMods(files, op, …)` does the same over a list or a group.
   Both take a list of paths plus a single `value` in place of the map, which is what
   `gwoCard.paths.{navigation,damage,energyWeapon}` are for.
+- **Make a unit faster or slower with `gwoCard.navigationScale(k)`**, passed as the map.
+  It changes speed and turning by `k`, and braking, acceleration, and turning
+  acceleration (`turn_accel`, only where the unit has one) by `k * k`, so the unit keeps
+  its braking distance (`move_speed² / (2 × brake)`). `gwoCard.paths.navigation` with
+  one value makes that distance `k` times longer. Past 150 the server logs a
+  `distanceToStartBraking` warning, and stacked cards get there. `navigationScale`
+  needs a GWO release after v7.13.0: on v7.13.0 or earlier it is undefined, the card's
+  `buff` throws, and the log shows `GWO card <id> threw in buff`.
 - **The file must be in play.** It has to be a unit the player was granted, or reachable
   from one, or listed in `model.gwoSpecs`. Otherwise GWO logs
   `Warning: File not found in mod` followed by the descriptor as JSON (`<GWO>`

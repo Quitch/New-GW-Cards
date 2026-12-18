@@ -257,10 +257,9 @@ inventory.addMods(
 );
 ```
 
-Some changes need the same amount applied to several values together. To make a unit
-faster, for example, you change its speed, acceleration, braking, and turning together.
-For those, give a **list of paths** and one amount instead of `path: value` pairs. GWO
-names the three sets that cards change most often:
+Some changes need the same amount applied to several values together. For those, give
+a **list of paths** and one amount instead of `path: value` pairs. GWO names the sets
+that cards change most often:
 
 | Set                          | What it covers                                             |
 | ---------------------------- | ---------------------------------------------------------- |
@@ -270,9 +269,31 @@ names the three sets that cards change most often:
 
 ```js
 inventory.addMods(
-  gwoCard.mods(gwoUnit.dox, "multiply", gwoCard.paths.navigation, 1.25)
+  gwoCard.mods(gwoUnit.doxAmmo, "multiply", gwoCard.paths.damage, 1.25)
 );
 ```
+
+To make a unit faster or slower, use `gwoCard.navigationScale(amount)` in place of the
+`path: value` pairs. It changes speed and turning by the amount, and braking,
+acceleration, and turning acceleration by the amount squared. Turning acceleration
+(`turn_accel`) changes only where the unit has one, such as ships and titans:
+
+```js
+inventory.addMods(
+  gwoCard.mods(gwoUnit.dox, "multiply", gwoCard.navigationScale(1.25))
+);
+```
+
+The square keeps the distance the unit needs to stop, `move_speed² / (2 × brake)`. With
+`gwoCard.paths.navigation` and one amount, that distance grows by the amount with every
+card. Once it passes 150, the server log shows a `distanceToStartBraking` warning.
+
+`navigationScale` needs a GWO release after v7.13.0. On v7.13.0 or earlier it does not
+exist, so the card stops with an error when it is applied, and the log shows
+`GWO card <id> threw in buff`.
+
+To change something else in the same pass, merge it in:
+`_.assign(gwoCard.navigationScale(1.25), { max_health: 1.5 })`.
 
 Use `gwoCard.paths.damage` on the ammo file, such as `gwoUnit.doxAmmo`, not on the
 weapon. The weapon file has no damage values, so the change does nothing there, and
