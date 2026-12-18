@@ -96,6 +96,11 @@ removes its entries one by one. It does not add the list as one entry.
 `"Tank | Bot & Basic"`. This needs a GWO release after v7.13.0. Earlier versions turn
 the value into a list of the two pieces of text.
 
+Your text becomes the first clause, and the game reads that clause differently. If it
+ends on a unit type that no unit of the army carries, the unit can build nothing at all,
+and nothing reports it. So end it on a type that some unit carries in every army the card
+reaches, or add your clause at the end with `add`.
+
 Two of these ops have limits:
 
 - `pull` can take out a number, a piece of text, `true`, `false`, or `null`. It cannot
