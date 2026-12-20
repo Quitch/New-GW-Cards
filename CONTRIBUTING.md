@@ -50,8 +50,9 @@ They are **not** faults to correct in this repo:
   author must change all three together and keep them the same. See "Preparing the mod"
   in `docs/setup.md`.
 - `YOUR NAME HERE`, `#.#.#`, `yyyy-mm-dd`, `CHANGE THIS` in `display_name`,
-  `DESCRIBE THEM/THE THEME` in `description`, and the `THREAD_ID` and
-  `SOME_PUBLIC_URL_HERE` placeholders in the `forum` and `icon` values of `modinfo.json`.
+  `DESCRIBE THEM/THE THEME` in `description`, and the `THREAD_ID`, `SOME_PUBLIC_URL_HERE`,
+  `GITHUB_NAME`, and `REPOSITORY_NAME` placeholders in the `forum`, `icon`, and `github`
+  values of `modinfo.json`.
 - `!LOC:TEXT TO SHOW WHEN CARD IS LOCKED`, the `hint` in `start_card_id.js`.
 - `your_mod_id` — the `LS_KEY` in `bank.js`. It is the localStorage key for unlocked
   loadouts.

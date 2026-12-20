@@ -31,8 +31,9 @@ each item as you complete it.
 
 **Before you release:**
 
-- [ ] Filled in `version`, `date`, `build`, `forum`, and `icon` in `modinfo.json`, and
-      decided on `galacticWarMod` (see [Releasing your mod](releasing.md)).
+- [ ] Filled in `version`, `date`, `build`, `forum`, `icon`, and `github` in
+      `modinfo.json`, and decided on `galacticWarMod` (see
+      [Releasing your mod](releasing.md)).
 
 **If your card improves one unit (`gwoCard.upgradeCard`), also:**
 

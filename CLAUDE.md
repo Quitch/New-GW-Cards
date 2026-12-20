@@ -638,8 +638,9 @@ Before handing back, check: no placeholder left anywhere (`YOUR_…`, `UNIT_PATH
 `!LOC:ONE LINE DESCRIBING THE DECK.` in `decks.js`, `com.pa.YOURNAME.MODNAME` anywhere
 (including the `bank.js` address in a loadout card's `define`), and in `modinfo.json`
 `CHANGE THIS`, `DESCRIBE THEM/THE THEME`, `YOUR NAME HERE`, and, before a release, `#.#.#`,
-`yyyy-mm-dd`, `THREAD_ID`, and `SOME_PUBLIC_URL_HERE`); a tech card's `deal` returns a
-chance above `0` that does not depend on its optional fourth argument `rng` (only `params`
+`yyyy-mm-dd`, `THREAD_ID`, `SOME_PUBLIC_URL_HERE`, `GITHUB_NAME`, and `REPOSITORY_NAME`);
+a tech card's `deal` returns a chance above `0` that does not depend on its optional
+fourth argument `rng` (only `params`
 may be random, and a card drawing at all should use `rng` when it is given, with a
 fallback when it is not, as `docs/advanced.md` shows: the `X` panel and the co-op AI's
 `chanceOf` call `deal` without it, so an
