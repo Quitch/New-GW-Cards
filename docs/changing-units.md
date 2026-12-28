@@ -96,10 +96,10 @@ removes its entries one by one. It does not add the list as one entry.
 `"Tank | Bot & Basic"`. This needs a GWO release after v7.13.0. Earlier versions turn
 the value into a list of the two pieces of text.
 
-Your text becomes the first clause, and the first clause matters. If it ends, outside
-brackets, on a unit type that no unit of the army carries, the game stops reading there:
-the unit can build nothing at all, and nothing reports it. So end your clause on a type
-that some unit carries in every army the card reaches.
+Your text becomes the first clause, and the first clause matters. Before PA build 124761,
+if it ends, outside brackets, on a unit type that no unit of the army carries, the game
+stops reading there: the unit can build nothing at all, and nothing reports it. So end
+your clause on a type that some unit carries in every army the card reaches.
 
 To put a clause at the end instead, use `add`. On text, `add` joins `value` on exactly as
 written, so give it its own separator: `" | Tank"` on `"Bot & Basic"` gives
@@ -107,6 +107,13 @@ written, so give it its own separator: `" | Tank"` on `"Bot & Basic"` gives
 already stops it. The Colonel's own expression is one such clause in a Legion army: it
 ends on `Custom58`, which no Legion unit carries. For a unit like that, `prepend` your
 clause instead.
+
+Check the finished text with care. From PA build 124761, a mistake in it stops the battle
+from starting, and the player is back at the main menu. The same is true of the texts in a
+weapon's `target_priorities`. These are mistakes: an unknown type name, two types with
+nothing between them, a missing bracket, and `&`, `|`, or `-` with nothing on one side. So
+do not `add` `" | Tank"` to a unit that has no `buildable_types` of its own. The server
+log names the file and the mistake.
 
 Two of these ops have limits:
 
