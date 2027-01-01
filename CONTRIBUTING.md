@@ -266,8 +266,10 @@ template and the game disagree.
 - The game code in this repo runs in PA's embedded **Chromium 150** (CEF), which runs all
   of ES2026. `eslint-plugin-es-x`'s `no-new-in-esnext` rules, applied to `**/ui/**/*.js`,
   forbid later syntax and built-ins, and `ecmaVersion: 2026` makes newer syntax a parse
-  error. es-x 9.x has no rule for `Iterator.prototype.join`, `.includes`, `.chunks` and
-  `.windows`, which Chromium 150 lacks, so check for those by hand. The tree is at
+  error. The esnext rules miss `Iterator.prototype.join`, `.includes`, `.chunks` and
+  `.windows`, which Chromium 150 lacks, so `no-nonstandard-iterator-prototype-properties`
+  is on too. es-x cannot tell the type of a function parameter, so check for a call on one
+  by hand. The tree is at
   `ui/**`, beside the config, and the `**/` prefix protects against an author who puts
   their renamed copy inside another folder.
   es-x has no `restrict-to-es2026` preset, and es-x 9.x still files the ES2026 additions
