@@ -128,7 +128,8 @@ fill its placeholders in.
 GWO never deals a card that is not registered. The card's ID is its file name without
 `.js`. The `model.gwo*` arrays are documented on the guide page that uses each one:
 `docs/tech-cards.md`, `docs/loadouts.md`, `docs/changing-units.md` (`gwoSpecs`),
-`docs/deal.md` (`gwoCardsGrantingAdvancedTech`), and `docs/decks.md`.
+`docs/deal.md` (`gwoCardsGrantingAdvancedTech`), `docs/advanced.md`
+(`gwoReplicateCards`), and `docs/decks.md`.
 
 Write the card in the shape its family calls for. GWO's `docs/tech-cards.md` prescribes
 the first two, and both factories live in its `shared/cards.js`:
@@ -159,6 +160,14 @@ wrong and fails quietly. The template's three example cards are one of each shap
 - Tech card → push the ID to `model.gwoCards` in `tech_cards.js`, **and** describe its
   affected units in `model.gwoCardsToUnits`. A card that changes no units goes in
   `model.gwoCardsWithoutTooltip` instead, or GWO warns about missing tooltip data.
+- Card for the Replicate stars (GWO after v7.13.0; earlier versions ignore the list) →
+  push the ID to `model.gwoReplicateCards` in `tech_cards.js`, and give it a
+  `model.gwoCardsToUnits` or `model.gwoCardsWithoutTooltip` entry as any tech card. It is
+  offered only at a Replicate star unless it is also in `model.gwoCards`. Its own `deal`
+  sets its chance in the pool, as in the deck. `replicatePool.CHANCE`, from
+  `coui://ui/mods/com.pa.quitch.gwaioverhaul/shared/replicate_pool.js`, is the chance of
+  each of GWO's pool cards; that file is absent in v7.13.0 and earlier, so a card that
+  requires it does not load there. See `docs/advanced.md`.
 - Loadout → push `{ id: "…" }` to `model.gwoStartingCards` (available immediately) or
   `model.gwoNewStartCards` (must be earned) in `start_cards.js`, never both. A loadout
   ID **must contain `_start_`** (GWO's `isStartLoadoutCardId` test) and **must not begin
@@ -247,6 +256,20 @@ function in its `ops` table.
   index yet, or silently re-tags the entry already there, and either way the new entry
   stays untagged. So write it after. Never write two of the five ordered ops so that they
   depend on running in sequence.
+- **`prepend` on text puts the text in front** (GWO after v7.13.0; v7.13.0 and earlier
+  make a list of the two). On `buildable_types` the prepended text becomes the first
+  clause. Before build 124761, if that clause ends, outside brackets, on a unit type no
+  unit of the army carries, the engine stops reading there and the unit can build
+  nothing, silently. A clause `add`ed at the end is never read when the first clause
+  already stops it: the Colonel's stock expression ends on `Custom58`, which no Legion
+  unit carries. There, `prepend` a clause that ends on a type every army the card reaches
+  carries.
+- **From build 124761, a mistake in a unit-type expression stops the server** when the
+  battle loads, and the player is back at the main menu. `buildable_types` and a weapon's
+  `target_priorities` hold such expressions. The mistakes are an unknown type name, two
+  types with nothing between them, a missing bracket, and `&`, `|`, or `-` with nothing on
+  one side. The server log names the file and the mistake. An `add` that starts with `|`
+  is such a mistake on a unit that has no `buildable_types` of its own.
 - **`wipe` is a string substitution, not a delete.** `value` is `[from, to]`; a bare value
   means "delete every occurrence of it". It stringifies a value that is not a string
   first, so `wipe` on a number leaves a string.
@@ -281,6 +304,14 @@ function in its `ops` table.
   one file and `gwoCard.flatMapMods(files, op, …)` does the same over a list or a group.
   Both take a list of paths plus a single `value` in place of the map, which is what
   `gwoCard.paths.{navigation,damage,energyWeapon}` are for.
+- **Make a unit faster or slower with `gwoCard.navigationScale(k)`**, passed as the map.
+  It changes speed and turning by `k`, and braking, acceleration, and turning
+  acceleration (`turn_accel`, only where the unit has one) by `k * k`, so the unit keeps
+  its braking distance (`move_speed² / (2 × brake)`). `gwoCard.paths.navigation` with
+  one value makes that distance `k` times longer. Past 150 the server logs a
+  `distanceToStartBraking` warning, and stacked cards get there. `navigationScale`
+  needs a GWO release after v7.13.0: on v7.13.0 or earlier it is undefined, the card's
+  `buff` throws, and the log shows `GWO card <id> threw in buff`.
 - **The file must be in play.** It has to be a unit the player was granted, or reachable
   from one, or listed in `model.gwoSpecs`. Otherwise GWO logs
   `Warning: File not found in mod` followed by the descriptor as JSON (`<GWO>`
@@ -611,8 +642,9 @@ Before handing back, check: no placeholder left anywhere (`YOUR_…`, `UNIT_PATH
 `!LOC:ONE LINE DESCRIBING THE DECK.` in `decks.js`, `com.pa.YOURNAME.MODNAME` anywhere
 (including the `bank.js` address in a loadout card's `define`), and in `modinfo.json`
 `CHANGE THIS`, `DESCRIBE THEM/THE THEME`, `YOUR NAME HERE`, and, before a release, `#.#.#`,
-`yyyy-mm-dd`, `THREAD_ID`, and `SOME_PUBLIC_URL_HERE`); a tech card's `deal` returns a
-chance above `0` that does not depend on its optional fourth argument `rng` (only `params`
+`yyyy-mm-dd`, `THREAD_ID`, `SOME_PUBLIC_URL_HERE`, `GITHUB_NAME`, and `REPOSITORY_NAME`);
+a tech card's `deal` returns a chance above `0` that does not depend on its optional
+fourth argument `rng` (only `params`
 may be random, and a card drawing at all should use `rng` when it is given, with a
 fallback when it is not, as `docs/advanced.md` shows: the `X` panel and the co-op AI's
 `chanceOf` call `deal` without it, so an

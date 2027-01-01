@@ -35,6 +35,7 @@ shown. Find yours, and follow the link for the details.
 | `AI file of a load mod not read, skipped:`                    | No         | A `load` names a file that is missing, or one that is not valid JSON (the brackets at the end say `HTTP 200`). See [`load`](ai-build-orders.md#loading-a-ready-made-build-file--load).                      |
 | `AI load files not read before the hire`                      | No         | Usually a file in a mod's `pa/ai_tech/` folder is not valid JSON. If a card loads that file, the message above follows and names it.                                                                        |
 | `Invalid AI file type in load mod`                            | No         | A `load` has no `type`, or a wrong one. See [Change what your Sub Commanders build](ai-build-orders.md).                                                                                                    |
+| `GWO card` and `threw in`                                     | No         | A card stopped with an error. With GWO v7.13.0 or earlier, `gwoCard.navigationScale` is one cause. See [Change unit stats](changing-units.md#change-unit-stats--inventoryaddmods).                          |
 | `Invalid AI mod operation`                                    | No         | An AI change has a misspelled `op`, or uses `widen` with GWO v7.13.0 or earlier. See [Change what your Sub Commanders build](ai-build-orders.md).                                                           |
 | `applyAiMods: op threw`                                       | No         | An AI change is missing a label that it needs, for example a `silence` with no `value`. See [Change what your Sub Commanders build](ai-build-orders.md).                                                    |
 | `[ModTranslations]` with `"languages":[]`                     | In English | Normal in English. Otherwise, your file was not found, or the `languages` list in `translations.js` leaves it out. See [Testing your translations](translating.md#testing-your-translations).               |
@@ -62,6 +63,8 @@ Most other mistakes show no message at all. The rest of this page lists them by 
 
 - The card's ID is not in `model.gwoCards` in `tech_cards.js`. See
   [`model.gwoCards`](tech-cards.md#modelgwocards--your-tech-card-deck-in-tech_cardsjs).
+  A card that is only in `model.gwoReplicateCards` is never found by the test panel. See
+  [Cards for the Replicate stars](advanced.md#cards-for-the-replicate-stars--modelgworeplicatecards-in-tech_cardsjs).
 - The ID in `tech_cards.js` and the file name are different. The ID is the file name
   without `.js`, letter for letter.
 - The card file has a typing mistake. The Console shows `GWO card failed to load:` and
@@ -85,6 +88,19 @@ Most other mistakes show no message at all. The rest of this page lists them by 
 - The card's `model.gwoCardsToUnits` entry names units that the player's race does not
   have, or a race or add-on unit is misspelled. See
   [Cards for another race or an add-on](race-cards.md).
+
+## A Replicate star never offers my card
+
+- GWO is v7.13.0 or earlier. Those versions have no Replicate stars, and ignore
+  `model.gwoReplicateCards`.
+- The war has no Replicate star. GWO places them only when it creates a war, and only when
+  the Replicate AI mod is enabled and the war is larger than Small. Start a new war after
+  you enable the mod or update GWO.
+- The card's ID is not in `model.gwoReplicateCards` in `tech_cards.js`, or it is
+  spelled differently from the file name. The Console shows `GWO card failed to load:`
+  and the ID when the file is missing or has a mistake.
+- `deal` returns a chance of `0`, or the card's `model.gwoCardsToUnits` entry names units
+  that the player's race does not have, as for any other card.
 
 ## The card's picture is blank
 

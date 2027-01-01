@@ -49,8 +49,9 @@ They are **not** faults to correct in this repo:
   author must change all three together and keep them the same. See "Preparing the mod"
   in `docs/setup.md`.
 - `YOUR NAME HERE`, `#.#.#`, `yyyy-mm-dd`, `CHANGE THIS` in `display_name`,
-  `DESCRIBE THEM/THE THEME` in `description`, and the `THREAD_ID` and
-  `SOME_PUBLIC_URL_HERE` placeholders in the `forum` and `icon` values of `modinfo.json`.
+  `DESCRIBE THEM/THE THEME` in `description`, and the `THREAD_ID`, `SOME_PUBLIC_URL_HERE`,
+  `GITHUB_NAME`, and `REPOSITORY_NAME` placeholders in the `forum`, `icon`, and `github`
+  values of `modinfo.json`.
 - `!LOC:TEXT TO SHOW WHEN CARD IS LOCKED`, the `hint` in `start_card_id.js`.
 - `your_mod_id` — the `LS_KEY` in `bank.js`. It is the localStorage key for unlocked
   loadouts.
@@ -117,7 +118,7 @@ There are two separate trees in `ui/`:
   - `tech_cards.js` (`gw_play`) → `model.gwoCards` (the
     deck) and `model.gwoCardsToUnits` (the unit associations for the tooltip). It can also
     use `model.gwoCardsWithoutTooltip`, for tech cards that must show no affected-units
-    tooltip.
+    tooltip, and `model.gwoReplicateCards`, for cards that GWO's Replicate stars offer.
   - `specs.js` (the `gw_play` scene) → `model.gwoSpecs`. Use it for a file that a card
     gives to a unit that does not already use it: a file borrowed from another unit, or
     one that no unit uses, such as the Ares stomp. GW copies every file that a player's
@@ -136,10 +137,10 @@ new `model` page.** A loader must therefore appear under every scene that needs 
 That is why `start_cards.js` appears three times and `decks.js` twice. A loader appears
 only under the scenes that read its data, as the scene table in GWO's `docs/tech-cards.md`
 lists them: `model.gwoCards`, `model.gwoCardsToUnits`, `model.gwoCardsWithoutTooltip`,
-and `model.gwoSpecs` are read only in `gw_play`, and `model.gwoDecks` only in `gw_start`
-and `gw_play`. If you register loadouts only in `gw_start`, they are absent from the
-`gw_play` treasure pool, so the game can never award them, and they are also absent from
-the co-op loadout picker.
+`model.gwoReplicateCards`, and `model.gwoSpecs` are read only in `gw_play`, and
+`model.gwoDecks` only in `gw_start` and `gw_play`. If you register loadouts only in
+`gw_start`, they are absent from the `gw_play` treasure pool, so the game can never award
+them, and they are also absent from the co-op loadout picker.
 
 ### Translations
 

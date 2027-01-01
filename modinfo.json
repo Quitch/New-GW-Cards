@@ -9,6 +9,7 @@
   "date": "yyyy-mm-dd",
   "signature": " ",
   "forum": "https://steamcommunity.com/app/386070/discussions/0/THREAD_ID/",
+  "github": "https://github.com/GITHUB_NAME/REPOSITORY_NAME",
   "category": ["titans", "gw", "card"],
   "icon": "SOME_PUBLIC_URL_HERE",
   "scenes": {

@@ -92,7 +92,7 @@ Most mods never need these pages.
 - [Your own deck](docs/decks.md): offer a deck of your own in the Techs picker.
 - [Translating your mod](docs/translating.md): show your cards in other languages.
 - [Advanced features](docs/advanced.md): your own distances, randomness, co-op helpers,
-  how co-op AI players choose cards, and rare card parts.
+  how co-op AI players choose cards, cards for the Replicate stars, and rare card parts.
 
 ## Getting help
 

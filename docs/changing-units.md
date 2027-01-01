@@ -91,6 +91,30 @@ The everyday `op` choices:
 When the `value` of `push`, `prepend`, or `pull` is itself a list, the game adds or
 removes its entries one by one. It does not add the list as one entry.
 
+`prepend` with a piece of text on a value that is a piece of text, such as a unit's
+`buildable_types`, puts your text in front: `"Tank | "` on `"Bot & Basic"` gives
+`"Tank | Bot & Basic"`. This needs a GWO release after v7.13.0. Earlier versions turn
+the value into a list of the two pieces of text.
+
+Your text becomes the first clause, and the first clause matters. Before PA build 124761,
+if it ends, outside brackets, on a unit type that no unit of the army carries, the game
+stops reading there: the unit can build nothing at all, and nothing reports it. So end
+your clause on a type that some unit carries in every army the card reaches.
+
+To put a clause at the end instead, use `add`. On text, `add` joins `value` on exactly as
+written, so give it its own separator: `" | Tank"` on `"Bot & Basic"` gives
+`"Bot & Basic | Tank"`. The game never reads a clause at the end if the first clause
+already stops it. The Colonel's own expression is one such clause in a Legion army: it
+ends on `Custom58`, which no Legion unit carries. For a unit like that, `prepend` your
+clause instead.
+
+Check the finished text with care. From PA build 124761, a mistake in it stops the battle
+from starting, and the player is back at the main menu. The same is true of the texts in a
+weapon's `target_priorities`. These are mistakes: an unknown type name, two types with
+nothing between them, a missing bracket, and `&`, `|`, or `-` with nothing on one side. So
+do not `add` `" | Tank"` to a unit that has no `buildable_types` of its own. The server
+log names the file and the mistake.
+
 Two of these ops have limits:
 
 - `pull` can take out a number, a piece of text, `true`, `false`, or `null`. It cannot
@@ -257,10 +281,9 @@ inventory.addMods(
 );
 ```
 
-Some changes need the same amount applied to several values together. To make a unit
-faster, for example, you change its speed, acceleration, braking, and turning together.
-For those, give a **list of paths** and one amount instead of `path: value` pairs. GWO
-names the three sets that cards change most often:
+Some changes need the same amount applied to several values together. For those, give
+a **list of paths** and one amount instead of `path: value` pairs. GWO names the sets
+that cards change most often:
 
 | Set                          | What it covers                                             |
 | ---------------------------- | ---------------------------------------------------------- |
@@ -270,9 +293,31 @@ names the three sets that cards change most often:
 
 ```js
 inventory.addMods(
-  gwoCard.mods(gwoUnit.dox, "multiply", gwoCard.paths.navigation, 1.25)
+  gwoCard.mods(gwoUnit.doxAmmo, "multiply", gwoCard.paths.damage, 1.25)
 );
 ```
+
+To make a unit faster or slower, use `gwoCard.navigationScale(amount)` in place of the
+`path: value` pairs. It changes speed and turning by the amount, and braking,
+acceleration, and turning acceleration by the amount squared. Turning acceleration
+(`turn_accel`) changes only where the unit has one, such as ships and titans:
+
+```js
+inventory.addMods(
+  gwoCard.mods(gwoUnit.dox, "multiply", gwoCard.navigationScale(1.25))
+);
+```
+
+The square keeps the distance the unit needs to stop, `move_speed² / (2 × brake)`. With
+`gwoCard.paths.navigation` and one amount, that distance grows by the amount with every
+card. Once it passes 150, the server log shows a `distanceToStartBraking` warning.
+
+`navigationScale` needs a GWO release after v7.13.0. On v7.13.0 or earlier it does not
+exist, so the card stops with an error when it is applied, and the log shows
+`GWO card <id> threw in buff`.
+
+To change something else in the same pass, merge it in:
+`_.assign(gwoCard.navigationScale(1.25), { max_health: 1.5 })`.
 
 Use `gwoCard.paths.damage` on the ammo file, such as `gwoUnit.doxAmmo`, not on the
 weapon. The weapon file has no damage values, so the change does nothing there, and

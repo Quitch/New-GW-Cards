@@ -44,9 +44,11 @@ in place.
 
 **Leave these parts alone.** Every card file starts with a `define([` block, which lists
 the files that the card needs, and a `function (...) {` line after it. Don't change
-either of them. The only exception is the `bank.js` address in a loadout card, which you
-change to your identifier. The last lines of each file, which are only closing brackets
-such as `});`, also stay as they are.
+either of them. The only exceptions are the `bank.js` address in a loadout card, which you
+change to your identifier, and the line that a
+[card for the Replicate stars](advanced.md#cards-for-the-replicate-stars--modelgworeplicatecards-in-tech_cardsjs)
+can add. The last lines of each file, which are only closing brackets such as `});`, also
+stay as they are.
 
 **One mistake stops the whole file.** A missing comma, a missing quotation mark, or a
 bracket that is not closed makes the game skip the entire file, not only that line. Every

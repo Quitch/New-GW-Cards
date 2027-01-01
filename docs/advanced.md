@@ -157,6 +157,91 @@ either, so also give it your own `describe`, or its description still promises o
 [`model.gwoLoadoutsAiCannotUse`](loadouts.md#modelgwoloadoutsaicannotuse--loadouts-that-a-co-op-ai-player-cannot-use-in-start_cardsjs),
 so that an AI player never starts with it.
 
+## Cards for the Replicate stars — `model.gwoReplicateCards` (in `tech_cards.js`)
+
+This needs a GWO release after v7.13.0. Earlier versions have no Replicate stars, and
+ignore this list.
+
+When the Replicate AI mod is enabled, a war larger than Small has optional Replicate
+stars. They are held at boss strength, and the reward for beating one is a choice of cards
+from a set of its own, which GWO calls the Replicate pool. GWO puts eight cards in the
+pool, and no other star offers them. You can add your own cards to the pool in
+`tech_cards.js`, beside `model.gwoCards`:
+
+```js
+if (!model.gwoReplicateCards) {
+  model.gwoReplicateCards = [];
+}
+model.gwoReplicateCards.push("mym_replicate_bots");
+```
+
+A card in the pool is a tech card like any other. It still needs an entry in
+[`model.gwoCardsToUnits`](tech-cards.md#modelgwocardstounits--tech-card-tooltips-in-tech_cardsjs),
+or a place in
+[`model.gwoCardsWithoutTooltip`](tech-cards.md#modelgwocardswithouttooltip--tech-cards-with-no-unit-tooltip-in-tech_cardsjs)
+if it changes no units. That entry also decides which races are offered the card, as it
+does at any other star.
+
+**The chance.** The game picks the offer from the pool by chance, as it does from the
+deck, so your card's `deal` works as it always does. Each of GWO's own pool cards has the
+same chance whenever it can be offered, and GWO publishes that chance as `CHANCE` in its
+file `replicate_pool.js`. Use it to give your card the same chance as one of GWO's, or a
+part of it. This is one of the few times that you add to a card's `define([` block. Add
+GWO's address as the last line of the list, and the name `replicatePool` as the last name
+on the `function (...)` line. The names must be in the same order as the addresses:
+
+```js
+define([
+  "shared/gw_common",
+  "coui://ui/mods/com.pa.quitch.gwaioverhaul/shared/cards.js",
+  "coui://ui/mods/com.pa.quitch.gwaioverhaul/shared/units.js",
+  "coui://ui/mods/com.pa.quitch.gwaioverhaul/shared/unit_groups.js",
+  "coui://ui/mods/com.pa.quitch.gwaioverhaul/shared/replicate_pool.js",
+], function (GW, gwoCard, gwoUnit, gwoGroup, replicatePool) {
+```
+
+Then, in the card:
+
+```js
+deal: function () {
+  return { chance: replicatePool.CHANCE };
+},
+```
+
+`replicatePool.CHANCE / 2` gives your card half the chance of one of GWO's. If GWO changes
+its chance in a later version, your card follows it. Each card that you add makes GWO's
+own cards a little less likely to be offered.
+
+With GWO v7.13.0 or earlier, `replicate_pool.js` does not exist, so a card that loads it
+does not load either. If you also list the card in `model.gwoCards`, the debugger shows
+`GWO card failed to load:` and the card's ID.
+
+**Testing.** The test panel finds only the cards in `model.gwoCards` and the war's deck,
+so it does not find a card that is only in `model.gwoReplicateCards`. To test what the card
+does, add its ID to `model.gwoCards` as well while you test, and take it out again before
+you release. To see the card offered, start a new war larger than Small with the Replicate
+AI mod enabled, and win a Replicate star. GWO places Replicate stars only when it creates a
+war, so a war that you started before you enabled the mod or updated GWO has none. If a
+Replicate star never offers your card, see
+[A Replicate star never offers my card](troubleshooting.md#a-replicate-star-never-offers-my-card).
+
+**What else to know:**
+
+- The game offers the card only at a Replicate star, and the player cannot reroll that
+  offer.
+- The card is in no deck, so no other star offers it, and the Techs picker does not list
+  it. To offer it at the other stars too, also add it to `model.gwoCards`. It then has the
+  same chance at every star, because the same `deal` answers for all of them.
+- One of GWO's pool cards, Replicated Card, copies a card that the player holds, and it
+  can copy yours. It can copy a card whose `buff` multiplies a stat by a number other than
+  1, adds a number other than 0 to a stat, adds a Sub Commander, or adds more than one card
+  slot. The copy applies those parts again, with every card slot that the card adds, and
+  nothing else: it does not copy units that the card unlocks, or changes to what Sub
+  Commanders build. A hidden card (one whose `visible` is not true) that adds more than
+  one card slot is never copied.
+- In a co-op war where every player has their own tech, each player and each AI player is
+  offered their own choice at a Replicate star, and your card can be in it.
+
 ## `keep`, `discard`, and `releaseContext` — rare parts
 
 **You almost certainly don't want these.** They are left over from the way that PA's own

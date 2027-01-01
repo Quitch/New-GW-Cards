@@ -352,6 +352,12 @@ Optional. List a card here when it gives the player advanced (T2) tech, so that 
 that wait for that access can see it. See
 [`model.gwoCardsGrantingAdvancedTech`](deal.md#modelgwocardsgrantingadvancedtech--cards-that-unlock-advanced-tech-in-tech_cardsjs).
 
+### `model.gwoReplicateCards` — cards for the Replicate stars (in `tech_cards.js`)
+
+Optional. List a card here to add it to the cards that GWO's Replicate stars offer. It
+needs a GWO release after v7.13.0. See
+[Cards for the Replicate stars](advanced.md#cards-for-the-replicate-stars--modelgworeplicatecards-in-tech_cardsjs).
+
 ### `model.gwoCardsWithoutTooltip` — tech cards with no unit tooltip (in `tech_cards.js`)
 
 List a tech card here when it does **not** change units, for example a card that only

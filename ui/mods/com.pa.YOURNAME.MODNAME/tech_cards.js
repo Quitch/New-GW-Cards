@@ -2,9 +2,9 @@
 //
 // This file tells Galactic War Overhaul (GWO) about your tech cards, including
 // cards made with gwoCard.upgradeCard.  GWO never deals a card that is not
-// listed here or in a deck's cards list in decks.js.  A card listed here
-// joins every deck, so list a card only in decks.js if it belongs to one
-// deck alone.
+// listed here or in a deck's cards list in decks.js.  A card in
+// model.gwoCards joins every deck, so list a card only in decks.js if it
+// belongs to one deck alone.
 //
 // The lists below start empty, with examples in the comments above them.
 // Write the ID of each of your cards in them: its file name without ".js".

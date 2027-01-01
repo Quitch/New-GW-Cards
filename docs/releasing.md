@@ -12,6 +12,8 @@ When your mod is ready to share, update these entries in `modinfo.json`:
 4. `forum`: the web address of your mod's discussion thread (a Steam or GitHub Discussions
    thread is fine).
 5. `icon`: the web address of a publicly visible PNG image for your mod.
+6. `github`: the web address of your mod's GitHub repository (see below). Community Mods
+   shows it as a link.
 
 Then decide whether a co-op war that you host must require your mod; see
 [Sharing your mod in a co-op war](#sharing-your-mod-in-a-co-op-war--galacticwarmod).
