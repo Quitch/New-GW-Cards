@@ -264,16 +264,14 @@ template and the game disagree.
 ## Conventions
 
 - The game code in this repo runs in PA's embedded **Chromium 150** (CEF), which runs all
-  of ES2026. `eslint-plugin-es-x`'s `no-new-in-esnext` rules, applied to `**/ui/**/*.js`,
-  forbid later syntax and built-ins, and `ecmaVersion: 2026` makes newer syntax a parse
-  error. The esnext rules miss `Iterator.prototype.join`, `.includes`, `.chunks` and
-  `.windows`, which Chromium 150 lacks, so `no-nonstandard-iterator-prototype-properties`
-  is on too. es-x cannot tell the type of a function parameter, so check for a call on one
-  by hand. The tree is at
+  of ES2026. `eslint-plugin-es-x`'s rules, applied to `**/ui/**/*.js`, forbid later syntax
+  and built-ins, and `ecmaVersion: 2026` makes newer syntax a parse error. es-x cannot tell
+  the type of a function parameter, so check by hand for a call on one to a method that
+  Chromium 150 lacks, such as `Iterator.prototype.join`. The tree is at
   `ui/**`, beside the config, and the `**/` prefix protects against an author who puts
   their renamed copy inside another folder.
-  es-x has no `restrict-to-es2026` preset, and es-x 9.x still files the ES2026 additions
-  under esnext, so the config turns those rules off again one at a time. The config also
+  es-x has no `restrict-to-es2026` preset, so the config applies `restrict-to-es2025` and
+  `no-new-in-esnext`, and switches the `no-new-in-es2026` rules off again. The config also
   bans a top-level `let`, `const` or `class`: every script in a scene shares one global
   scope, so a name another script also declares is a SyntaxError that stops the script.
   The config also declares the known engine globals
@@ -281,13 +279,8 @@ template and the game disagree.
 - The ESLint config is a flat config. It uses `js/recommended` and
   `curly: ["error", "all"]`, and it applies the Prettier config last to disable rules that
   conflict. To run it, use `npm install`, then `npm run lint:js`. `package.json` pins the
-  six lint dependencies (`eslint`, `@eslint/js`, `eslint-config-prettier`,
-  `eslint-plugin-es-x`, `eslint-plugin-lodash`, and `globals`) with caret ranges.
-  The `eslint-plugin-lodash` `v3` rules apply to `ui/**` only, with every
-  non-`prefer-*` rule that the preset enables on (it leaves `collection-ordering` and
-  `no-unbound-this` off) and every `prefer-*` rule off. ESLint is held at 9.x because
-  that plugin calls `context.getSourceCode`, which ESLint 10 removed, and
-  `eslint-plugin-es-x` is held at 9.x for the same reason (its 10.x needs ESLint >= 10.6). It also sets `"type": "module"`,
+  five lint dependencies (`eslint`, `@eslint/js`, `eslint-config-prettier`,
+  `eslint-plugin-es-x`, and `globals`) with caret ranges. It also sets `"type": "module"`,
   so that Node loads the ESM file `eslint.config.mjs`. That config file is the only `.js`
   file that Node itself runs. ESLint only parses the game code, as
   `sourceType: "script"`, and Node never runs it.

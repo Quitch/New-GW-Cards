@@ -569,14 +569,13 @@ not just the card. Every script in a scene shares one global scope, so a top-lev
 `_` (lodash), `ko`, jQuery, `api`, and `model` are globals.
 
 `eslint.config.mjs` is the authoritative answer to "may I use X?" for language features
-and built-ins: es-x's `no-new-in-esnext` rules forbid what came after ES2026. They miss
-`Iterator.prototype.join`, `.includes`, `.chunks` and `.windows`, which Chromium 150 lacks,
-so `no-nonstandard-iterator-prototype-properties` forbids those. es-x cannot tell the type
-of a function parameter, so a call on one passes, and throws in the game. The config came
+and built-ins: es-x's rules forbid what came after ES2026. es-x cannot tell the type
+of a function parameter, so a call on one to a method that Chromium 150 lacks, such as
+`Iterator.prototype.join`, passes, and throws in the game. The config came
 with the template and sits in the mod folder alongside `package.json`, so checking a card
 is `npm install` once in that folder, then `npm run lint:js`.
 
-The `eslint-plugin-lodash` `v3` rules apply to shipped code only, because `_` is a PA runtime global the Node tooling does not have. Every non-`prefer-*` rule that the `v3` preset enables is on (it leaves `collection-ordering` and `no-unbound-this` off), and every `prefer-*` rule is off as a style preference over a native equivalent. ESLint is held at **9.x**: `eslint-plugin-lodash` calls `context.getSourceCode`, which ESLint 10 removed. `eslint-plugin-es-x` is held at 9.x for the same reason (its 10.x needs ESLint >= 10.6).
+Write new code with native JS, not lodash. Replace an existing lodash call only when you change the code around it, and check the edge cases first: lodash methods accept `null` and `undefined`, and `_.forEach` stops when its callback returns `false`.
 
 The loader files (`tech_cards.js`, `start_cards.js`, `decks.js`, `specs.js`) are each
 one immediately invoked function, `(function () { ... })();`, and wrap their body in
