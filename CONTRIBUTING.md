@@ -265,9 +265,11 @@ template and the game disagree.
 
 - The game code in this repo runs in PA's embedded **Chromium 150** (CEF), which runs all
   of ES2026. `eslint-plugin-es-x`'s `no-new-in-esnext` rules, applied to `**/ui/**/*.js`,
-  forbid every later feature, syntax and built-ins alike, and `ecmaVersion: 2026` makes
-  newer syntax a parse error. The tree is at `ui/**`, beside the config, and the `**/`
-  prefix protects against an author who puts their renamed copy inside another folder.
+  forbid later syntax and built-ins, and `ecmaVersion: 2026` makes newer syntax a parse
+  error. es-x 9.x has no rule for `Iterator.prototype.join`, `.includes`, `.chunks` and
+  `.windows`, which Chromium 150 lacks, so check for those by hand. The tree is at
+  `ui/**`, beside the config, and the `**/` prefix protects against an author who puts
+  their renamed copy inside another folder.
   es-x has no `restrict-to-es2026` preset, and es-x 9.x still files the ES2026 additions
   under esnext, so the config turns those rules off again one at a time. The config also
   bans a top-level `let`, `const` or `class`: every script in a scene shares one global
@@ -304,9 +306,9 @@ template and the game disagree.
 ## Testing (manual, in-game)
 
 There is no automated test suite. Follow `docs/testing.md`.
-Start PA with `--devmode` and `--webview-port=9999` (`--coherent_port` is its deprecated
-alias), enable the mod, attach Chrome or Edge DevTools through `chrome://inspect` to
-`localhost:9999`, and watch the Console.
+Start PA with `--devmode` and `--webview-port=9999` (PA ignores the old
+`--coherent_port`), enable the mod, attach Chrome or Edge DevTools through
+`chrome://inspect` to `localhost:9999`, and watch the Console.
 
 `docs/testing.md` lists the errors that PA prints in normal operation. On CEF these are
 two `Failed to load resource` errors on the start scene: a 503 from

@@ -569,7 +569,9 @@ not just the card. Every script in a scene shares one global scope, so a top-lev
 `_` (lodash), `ko`, jQuery, `api`, and `model` are globals.
 
 `eslint.config.mjs` is the authoritative answer to "may I use X?" for language features
-and built-ins: es-x's `no-new-in-esnext` rules forbid everything after ES2026. It came
+and built-ins: es-x's `no-new-in-esnext` rules forbid what came after ES2026. They do
+not catch `Iterator.prototype.join`, `.includes`, `.chunks` and `.windows`: es-x 9.x has
+no rule for them, Chromium 150 lacks them, and a call throws in the game. The config came
 with the template and sits in the mod folder alongside `package.json`, so checking a card
 is `npm install` once in that folder, then `npm run lint:js`.
 

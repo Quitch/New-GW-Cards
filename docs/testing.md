@@ -56,7 +56,7 @@ you probably have one of them already. You set it up once.
    Steam, right-click the game → **Properties** → **Launch Options**).
    `--webview-port=9999` lets DevTools connect to PA, and `--devmode` turns on the test
    panel that you use below. If your launch options already say `--coherent_port=9999`,
-   that also works: it is the old name for the same option.
+   remove it: PA now ignores that option.
 
    > **`--devmode` costs you badges.** GWO counts it as cheating. Every war that you host
    > and open while it is set is saved as cheated, for good, and never earns a badge, even
