@@ -9,11 +9,10 @@
     "lint:js": "eslint ."
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "eslint": "^9.39.5",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-es-x": "^9.7.0",
-    "eslint-plugin-lodash": "^8.1.0",
+    "eslint-plugin-es-x": "^10.1.0",
     "globals": "^17.15.1"
   }
 }

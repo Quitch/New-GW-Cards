@@ -9,7 +9,7 @@ package-lock.json linguist-generated=true -diff
 # is the folder that gets dropped into client_mods - what is left in it is what the
 # author works in. The lint tooling, .prettierrc, README.md, docs/ and CLAUDE.md are not junk
 # here: this template's product is code an inexperienced author writes themselves, so the
-# guidance and the Chrome 40 whitelist that stops a parse error taking out the scene have
+# guidance and the lint rules that stop a parse error taking out the scene have
 # to travel with it, and the checker only works because it sits beside ui/.
 # CONTRIBUTING.md and the GitHub/editor/LLM config are the exceptions - they are about
 # editing the template, not about writing a card, so they mean nothing in a client_mods
